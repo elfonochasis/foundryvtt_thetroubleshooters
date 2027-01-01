@@ -11,13 +11,13 @@ const esObj = v => v && typeof v === "object" && !Array.isArray(v);
 const mezclar = (a, b) => { for (const [k, v] of Object.entries(b)) { if (k.includes(".")) { const e = {}; set(e, k, v); mezclar(a, e); } else if (esObj(v) && esObj(a[k])) mezclar(a[k], v); else a[k] = v; } return a; };
 const clon = v => (v === undefined ? v : JSON.parse(JSON.stringify(v)));
 
-class Campo { constructor(o = {}) { this.o = o; } inicial() { return clon(this.o.initial); } limpia(v) { return v === undefined ? this.inicial() : v; } }
+class Campo { constructor(o = {}) { this.o = o; } get min() { return this.o.min; } get max() { return this.o.max; } get integer() { return !!this.o.integer; } get nullable() { return !!this.o.nullable; } get choices() { return this.o.choices; } inicial() { return clon(this.o.initial); } limpia(v) { return v === undefined ? this.inicial() : v; } }
 class Numero extends Campo { limpia(v) { if (v === undefined) return this.inicial(); if (typeof v !== "number" || Number.isNaN(v)) throw new Error(`no es un número: ${JSON.stringify(v)}`); if ((this.o.min !== undefined && v < this.o.min) || (this.o.max !== undefined && v > this.o.max) || (this.o.integer && !Number.isInteger(v))) throw new Error(`fuera de rango: ${v}`); return v; } }
 class Texto extends Campo { limpia(v) { v ??= this.inicial(); if (typeof v !== "string") throw new Error(`no es texto: ${JSON.stringify(v)}`); const c = this.o.choices?.(); if (c && !c.includes(v)) throw new Error(`opción no válida: ${v}`); return v; } }
-class Esquema extends Campo { constructor(c) { super(); this.c = c; } limpia(v = {}) { for (const k of Object.keys(v)) if (!(k in this.c)) throw new Error(`campo desconocido: ${k}`); return Object.fromEntries(Object.entries(this.c).map(([k, f]) => { try { return [k, f.limpia(v[k])]; } catch (e) { throw new Error(`${k}: ${e.message}`); } })); } }
-class Lista extends Campo { constructor(c) { super(); this.c = c; } limpia(v = []) { return v.map(x => this.c.limpia(x)); } }
+class Esquema extends Campo { constructor(c) { super(); this.c = c; } get fields() { return this.c; } limpia(v = {}) { for (const k of Object.keys(v)) if (!(k in this.c)) throw new Error(`campo desconocido: ${k}`); return Object.fromEntries(Object.entries(this.c).map(([k, f]) => { try { return [k, f.limpia(v[k])]; } catch (e) { throw new Error(`${k}: ${e.message}`); } })); } }
+class Lista extends Campo { constructor(c) { super(); this.c = c; } get element() { return this.c; } limpia(v = []) { return v.map(x => this.c.limpia(x)); } }
 class Objeto extends Campo { limpia(v = {}) { return v; } }
-class TypeDataModel { toObject() { const { parent, ...r } = this; return clon(r); } }
+class TypeDataModel { get schema() { return new Esquema(this.constructor.defineSchema()); } toObject() { const { parent, ...r } = this; return clon(r); } }
 class Coleccion extends Map {
   filter(f) { return [...this.values()].filter(f); } find(f) { return this.filter(f)[0]; } map(f) { return [...this.values()].map(f); } some(f) { return this.filter(f).length > 0; } reduce(f, i) { return [...this.values()].reduce(f, i); }
   get contents() { return [...this.values()]; } [Symbol.iterator]() { return this.values(); }
@@ -33,7 +33,7 @@ class Documento {
   getFlag(a, k) { return get(this.flags, `${a}.${k}`); } async setFlag(a, k, v) { return this.update({ [`flags.${a}.${k}`]: v }); } async unsetFlag(a, k) { delete this.flags[a]?.[k]; }
   toObject() { return clon(this._source); }
   preparar() { const M = CONFIG[this.documentName]?.dataModels?.[this.type]; if (!M) return; this._source.system = new Esquema(M.defineSchema()).limpia(this._source.system); this.system = Object.assign(new M(), clon(this._source.system)); this.system.parent = this; if (this.listo !== false) this.system.prepareDerivedData?.(); }
-  async update(d) { if (d.rolls) d = { ...d, rolls: undefined }; if (!this.isOwner) throw new Error(`sin permiso: ${this.name}`); mezclar(this._source, clon(d)); this.preparar(); this.parent?.preparar?.(); return this; }
+  async update(d) { if (d.rolls) d = { ...d, rolls: undefined }; if (!this.isOwner) throw new Error(`sin permiso: ${this.name}`); const antes = clon(this._source); mezclar(this._source, clon(d)); try { this.preparar(); } catch (e) { this._source = antes; this.preparar(); throw e; } this.parent?.preparar?.(); return this; }
   async delete() { (this.parent?.items ?? game.messages).delete(this.id); this.parent?.preparar(); return this; }
 }
 class Item extends Documento { get documentName() { return "Item"; } get actor() { return this.parent; } sheet = { render() {} }; }
@@ -80,7 +80,21 @@ class Roll {
 }
 export const director = { id: "gm", name: "DJ", isGM: true, targets: new Set(), character: null };
 export const jugador = { id: "pj", name: "Jugador", isGM: false, targets: new Set(), character: null };
-class Hoja { constructor(d) { this.document = d; this.options = {}; this.isEditable = true; this.element = null; } get item() { return this.document; } async _prepareContext() { return {}; } async _onRender() {} render() { return this; } async close() {} }
+class Hoja { constructor(d) { this.document = d; this.options = {}; this.isEditable = true; this.element = null; } get form() { return this.element; } _processFormData(ev, form, fd) { return expandir(fd.object); } get item() { return this.document; } async _prepareContext() { return {}; } async _onRender() {} render() { return this; } async close() {} }
+const expandir = o => { const r = {}; for (const [k, v] of Object.entries(o)) set(r, k, v); return r; };
+/** Lo que Foundry lee de un formulario: números o null, casillas a sí o no, y el mismo nombre dos veces, una lista. */
+class FormDataExtended {
+  constructor(form) {
+    this.object = {}; const pon = (k, v) => { this.object[k] = k in this.object ? [].concat(this.object[k], [v]) : v; };
+    for (const e of form.querySelectorAll("input[name],select[name],textarea[name],multi-checkbox[name],prose-mirror[name]")) {
+      if (e.disabled || e.closest("fieldset[disabled]")) continue; const t = e.localName === "input" ? e.type : e.localName;
+      if (t === "checkbox") pon(e.name, e.hasAttribute("value") ? (e.checked ? e.value : null) : e.checked); else if (t === "radio") { if (e.checked) pon(e.name, e.value); }
+      else if (t === "number") pon(e.name, e.value === "" ? null : Number(e.value));
+      else if (t === "multi-checkbox") this.object[e.getAttribute("name")] = [...e.querySelectorAll("option[selected]")].map(o => o.value);
+      else if (t === "prose-mirror") pon(e.getAttribute("name"), e.getAttribute("value") ?? ""); else pon(e.name, e.value);
+    }
+  }
+}
 export const ajustes = new Map(Object.entries({ automate: true, markXp: true, modStyle: "points", xpStyle: "marks", clues: {} }));
 const textos = { es: JSON.parse(fs.readFileSync(`${raiz}lang/es.json`, "utf8")) };
 const loc = k => { const v = get(textos[game.i18n.lang], k); if (typeof v !== "string") throw new Error(`texto sin traducir: ${k}`); return v; };
@@ -106,16 +120,16 @@ Object.assign(globalThis, {
   game: { user: director, combat: null, combats: new Coleccion(), actors: new Coleccion(), items: new Coleccion(), messages: new Coleccion(), packs: new Coleccion(), i18n: { lang: "es", localize: loc, has: k => typeof get(textos.es, k) === "string", format: (k, d) => loc(k).replace(/{(\w+)}/g, (_, x) => { if (d[x] === undefined) throw new Error(`falta {${x}} en ${k}`); return d[x]; }) }, users: Object.assign([director, jugador], { activeGM: director }), settings: { get: (a, k) => { if (k === "rollMode") return "publicroll"; if (k === "messageMode") return "public"; if (!ajustes.has(k)) throw new Error(`ajuste sin registrar: ${k}`); return clon(ajustes.get(k)); }, set: async (a, k, v) => ajustes.set(k, v) } },
   foundry: {
     abstract: { TypeDataModel }, documents: {}, data: { fields: { NumberField: Numero, StringField: Texto, BooleanField: Campo, HTMLField: Texto, SchemaField: Esquema, ArrayField: Lista, ObjectField: Objeto } },
-    utils: { getProperty: get, setProperty: set, debounce: f => f, deepClone: clon, mergeObject: mezclar, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },
+    utils: { getProperty: get, setProperty: set, debounce: f => f, deepClone: clon, mergeObject: mezclar, expandObject: expandir, escapeHTML: s => s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])) },
     applications: {
       api: { DialogV2: { wait: async o => { sim.dialogos.push(o); if (/undefined|NaN|\[object/.test(o.content)) throw new Error(`diálogo roto: ${o.content.match(/.{60}(undefined|NaN|\[object).{20}/s)?.[0]}`); const el = document.createElement("div"); el.innerHTML = `<form>${o.content}</form>`; el.form = el.querySelector("form"); o.render?.({}, { element: el }); o.el = el.innerHTML; const r = sim.respuestas.shift(); if (r === null) return null; const b = o.buttons[0]; return { ...b.callback({}, el), ...(typeof r === "function" ? r(o, el) : r ?? {}) }; }, confirm: async () => true }, ApplicationV2: Hoja, HandlebarsApplicationMixin: B => B },
-      sheets: { ActorSheetV2: Hoja, ItemSheetV2: Hoja }, ux: { TextEditor: { implementation: { enrichHTML: async v => v } } }, apps: {}, handlebars: { renderTemplate: async (r, d) => pintar(r.replace(/^systems\/thetroubleshooters\//, ""), d) }
+      sheets: { ActorSheetV2: Hoja, ItemSheetV2: Hoja }, ux: { FormDataExtended, TextEditor: { implementation: { enrichHTML: async v => v } } }, apps: {}, handlebars: { renderTemplate: async (r, d) => pintar(r.replace(/^systems\/thetroubleshooters\//, ""), d) }
     }
   }
 });
 
 const H = Handlebars.create();
-H.registerHelper({ localize: (k, o) => (Object.keys(o?.hash ?? {}).length ? game.i18n.format(k, o.hash) : loc(k)), lt: (a, b) => a < b, eq: (a, b) => a === b, ifThen: (c, a, b) => (c ? a : b), gt: (a, b) => a > b, and: (...a) => a.slice(0, -1).every(Boolean), or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v >= 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${String(k) === String(hash.selected) ? "selected" : ""}>${v}</option>`).join("")) });
+H.registerHelper({ localize: (k, o) => (Object.keys(o?.hash ?? {}).length ? game.i18n.format(k, o.hash) : loc(k)), lt: (a, b) => a < b, eq: (a, b) => a === b, ifThen: (c, a, b) => (c ? a : b), gt: (a, b) => a > b, and: (...a) => a.slice(0, -1).every(Boolean), or: (...a) => a.slice(0, -1).some(Boolean), checked: v => (v ? "checked" : ""), numberFormat: (v, o) => (o.hash.sign && v >= 0 ? `+${v}` : `${v}`), selectOptions: (o, { hash }) => new H.SafeString(Object.entries(o).map(([k, v]) => `<option value="${k}" ${[].concat(hash.selected ?? []).map(String).includes(String(k)) ? "selected" : ""}>${v}</option>`).join("")) });
 for (const p of ["p-botones"]) H.registerPartial(`systems/thetroubleshooters/templates/${p}.hbs`, fs.readFileSync(`${raiz}templates/${p}.hbs`, "utf8"));
 const cache = new Map();
 export function pintar(ruta, datos) { if (!cache.has(ruta)) cache.set(ruta, H.compile(fs.readFileSync(raiz + ruta, "utf8"))); return cache.get(ruta)(datos, { allowProtoPropertiesByDefault: true, allowProtoMethodsByDefault: true }); }

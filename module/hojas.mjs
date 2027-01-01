@@ -15,6 +15,30 @@ const enriquecer = (doc, v) => foundry.applications.ux.TextEditor.implementation
 function imagen() { if (!this.isEditable) return; const FP = foundry.applications.apps.FilePicker.implementation, d = this.document, f = d.documentName === "Actor" && d.prototypeToken?.texture.src === d.img; return new FP({ type: "image", current: d.img, callback: img => d.update({ img, ...(f ? { "prototypeToken.texture.src": img } : {}) }) }).browse(); }
 /** Las listas de los formularios llegan como {0: …}: se devuelven a listas. */
 export const aListas = (d, b0) => { for (const [k, v] of Object.entries(d ?? {})) { const b = b0?.[k]; if (Array.isArray(b) && v && !Array.isArray(v) && typeof v === "object") d[k] = b.map((x, i) => (i in v ? (x && typeof x === "object" ? foundry.utils.mergeObject(foundry.utils.deepClone(x), aListas(v[i], x)) : v[i]) : x)); else if (v && typeof v === "object" && !Array.isArray(v)) aListas(v, b); } return d; };
+/**
+ * Ajusta al esquema lo que llega del formulario. Foundry descarta el envío entero si un solo valor no valida, y como la hoja
+ * no se repinta, el valor malo sigue escrito y tampoco se guarda nada de lo que se cambie después. Lo que no se puede ajustar
+ * (un número vacío, una opción que no existe) se queda como estaba guardado.
+ */
+function ajusta(v, campo, antes) {
+  const F = foundry.data.fields;
+  if (campo instanceof F.SchemaField) { if (!v || typeof v !== "object" || Array.isArray(v)) return antes; for (const k of Object.keys(v)) { const c = campo.fields[k], r = c ? ajusta(v[k], c, antes?.[k]) : undefined; if (r === undefined) delete v[k]; else v[k] = r; } return v; }
+  if (campo instanceof F.ArrayField) return Array.isArray(v) ? v.map((x, i) => ajusta(x, campo.element, antes?.[i])).filter(x => x !== undefined) : antes;
+  // El mismo campo dos veces en la hoja llega como lista: vale el que se acaba de cambiar.
+  if (Array.isArray(v)) v = v.find(x => x !== antes && String(x) !== String(antes)) ?? v[0];
+  if (campo instanceof F.NumberField) {
+    if (v === null || v === "") return campo.nullable ? null : antes; let n = Number(v); if (!Number.isFinite(n)) return antes;
+    if (campo.integer) n = Math.round(n); if (Number.isFinite(campo.min)) n = Math.max(n, campo.min); if (Number.isFinite(campo.max)) n = Math.min(n, campo.max); return n;
+  }
+  if (campo instanceof F.StringField) { if (typeof v !== "string") return antes; const c = typeof campo.choices === "function" ? campo.choices() : campo.choices; return c && !(Array.isArray(c) ? c.includes(v) : v in c) ? antes : v; }
+  return v;
+}
+function delFormulario(ev, form, datos, previo) {
+  const d = previo, fuente = this.document.toObject().system; if ("name" in d && !String(d.name ?? "").trim()) delete d.name;
+  if (d.system) ajusta(aListas(d.system, fuente), this.document.system.schema, fuente); return d;
+}
+/** Una lista tal como está escrita ahora: al pulsar «añadir» o «quitar», lo recién tecleado puede no haberse guardado todavía. */
+function listaViva(hoja, c) { const f = hoja.form; return (f && hoja.isEditable ? hoja._processFormData(null, f, new foundry.applications.ux.FormDataExtended(f)).system?.[c] : null) ?? hoja.document.system.toObject()[c]; }
 const nivelDe = v => (v >= 75 ? "as" : v >= 65 ? "alta" : v >= 45 ? "media" : "baja");
 const pips = (n, v) => Array.from({ length: n }, (_, i) => ({ n: i + 1, on: i < v }));
 const ICONO_ESTADO = k => icono(`st-${k}`);
@@ -47,7 +71,7 @@ class Base extends HandlebarsApplicationMixin(ActorSheetV2) {
   static DEFAULT_OPTIONS = { classes: [ID, "tts-hoja"], window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false }, actions: { ...COMUN, ...UNA } };
   _edita = null; get actor() { return this.document; } get edicion() { return this.isEditable && !!this._edita; }
   item(el) { return this.actor.items.get(el.closest("[data-item-id]")?.dataset.itemId); }
-  _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos); if (d.system) aListas(d.system, this.document.toObject().system); return d; }
+  _processFormData(ev, form, datos) { return delFormulario.call(this, ev, form, datos, super._processFormData(ev, form, datos)); }
   async _onRender(ctx, o) {
     await super._onRender(ctx, o); const el = this.element; mira(el); el.dataset.modo = this.edicion ? "edicion" : "juego";
     el.querySelectorAll("[data-item-id][draggable='true']").forEach(x => x.addEventListener("dragstart", ev => { const i = this.item(x); if (i) ev.dataTransfer.setData("text/plain", JSON.stringify(i.toDragData())); }));
@@ -73,7 +97,7 @@ export class HojaPersonaje extends Base {
       marca(ev, el) { const k = el.dataset.k; return this.actor.update({ [`system.skills.${k}.mark`]: !this.actor.system.skills[k].mark }); },
       fijada(ev, el) { const l = [...(this.actor.getFlag(ID, "fijadas") ?? [])], k = el.dataset.k, i = l.indexOf(k); i >= 0 ? l.splice(i, 1) : l.push(k); return this.actor.setFlag(ID, "fijadas", l); },
       gancho(ev, el) { const l = [...this.actor.system.hooks], k = el.dataset.k, i = l.indexOf(k); i >= 0 ? l.splice(i, 1) : l.push(k); return this.actor.update({ "system.hooks": l }); },
-      lengua(ev, el) { const l = this.actor.system.toObject().languages, q = el.dataset.q, i = Number(el.dataset.i); if (q === "mas") l.push({ name: "", marks: 0, known: false }); else if (q === "menos") l.splice(i, 1); else if (q === "sabe") l[i].known = !l[i].known; else if (q === "marca") { l[i].marks = Number(el.dataset.n) === l[i].marks ? l[i].marks - 1 : Number(el.dataset.n); if (l[i].marks >= this.actor.system.langMax) l[i].known = true; } return this.actor.update({ "system.languages": l }); },
+      lengua(ev, el) { const l = listaViva(this, "languages"), q = el.dataset.q, i = Number(el.dataset.i); if (q === "mas") l.push({ name: "", marks: 0, known: false }); else if (q === "menos") l.splice(i, 1); else if (q === "sabe") l[i].known = !l[i].known; else if (q === "marca") { l[i].marks = Number(el.dataset.n) === l[i].marks ? l[i].marks - 1 : Number(el.dataset.n); if (l[i].marks >= this.actor.system.langMax) l[i].known = true; } return this.actor.update({ "system.languages": l }); },
       tratada() { return this.actor.update({ "system.woundTreated": !this.actor.system.woundTreated }); },
       vitFormula() { const f = this.actor.system.vitality.formula; return this.actor.update({ "system.vitality.max": f, "system.vitality.value": Math.min(this.actor.system.vitality.value, f) }); },
       async cubierta() { const a = this.actor, on = !a.has("cover"); if (on) await gasta(a, "main"); return ponEstado(a, "cover", on); }
@@ -108,7 +132,7 @@ export class HojaAmenaza extends Base {
   static DEFAULT_OPTIONS = {
     classes: ["tts-expediente"], position: { width: 620, height: 760 },
     actions: {
-      lista(ev, el) { const l = this.actor.system.toObject().skills; if (el.dataset.q === "mas") l.push({ name: "", value: 45 }); else l.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.skills": l }); },
+      lista(ev, el) { const l = listaViva(this, "skills"); if (el.dataset.q === "mas") l.push({ name: "", value: 45 }); else l.splice(Number(el.dataset.i), 1); return this.actor.update({ "system.skills": l }); },
       vuelta(ev, el) { const f = this.actor.system.flips; return this.actor.update({ "system.flips.value": Math.max(0, Math.min(f.max, f.value + Number(el.dataset.n))) }); }
     }
   };
@@ -129,11 +153,11 @@ export class HojaObjeto extends HandlebarsApplicationMixin(ItemSheetV2) {
     classes: [ID, "tts-hoja", "tts-objeto"], position: { width: 540, height: 640 }, window: { resizable: true }, form: { submitOnChange: true, closeOnSubmit: false },
     actions: {
       imagen,
-      lista(ev, el) { const c = el.dataset.c, l = this.item.system.toObject()[c]; if (el.dataset.q === "mas") l.push({ options: { ph: 3, text: "" }, weapons: { name: "", skill: "ranged", value: 0, damage: 5, uses: 1, tags: [], reload: "", short: 0, incendiary: "", charge: "", note: "", empty: false, jammed: false }, reqSkills: { skill: "agility", value: 65 } }[c]); else l.splice(Number(el.dataset.i), 1); return this.item.update({ [`system.${c}`]: l }); }
+      lista(ev, el) { const c = el.dataset.c, l = listaViva(this, c); if (el.dataset.q === "mas") l.push({ options: { ph: 3, text: "" }, weapons: { name: "", skill: "ranged", value: 0, damage: 5, uses: 1, tags: [], reload: "", short: 0, incendiary: "", charge: "", note: "", empty: false, jammed: false }, reqSkills: { skill: "agility", value: 65 } }[c]); else l.splice(Number(el.dataset.i), 1); return this.item.update({ [`system.${c}`]: l }); }
     }
   };
   static PARTS = { hoja: { template: `${RUTA}/templates/objeto.hbs`, scrollable: [""] } };
-  _processFormData(ev, form, datos) { const d = super._processFormData(ev, form, datos); if (d.system) aListas(d.system, this.document.toObject().system); return d; }
+  _processFormData(ev, form, datos) { return delFormulario.call(this, ev, form, datos, super._processFormData(ev, form, datos)); }
   async _prepareContext(o) {
     const ctx = await super._prepareContext(o), i = this.item, s = i.system, hab = Object.fromEntries(SKILL_KEYS.map(k => [k, nomSkill(k)]).sort((a, b) => a[1].localeCompare(b[1])));
     return Object.assign(ctx, {

@@ -27,6 +27,15 @@ Con un Director y, después, con un jugador conectado mientras otro Director seg
 - Soltar en la hoja talentos, kits y armas de los compendios; el sexto kit entra guardado.
 - «Tras la aventura» con siete marcas y una gratuita, y las seis actividades del tiempo de inactividad.
 
+## Revisión del guardado de las hojas (solo en el simulador)
+`tests/edicion.test.mjs` edita las hojas como quien juega: escribe en cada campo, envía el formulario entero y mira que el valor siga ahí. Cubre los 290 documentos de los compendios y un personaje completo.
+
+- Un número fuera de rango, un campo numérico vacío o el nombre en blanco ya no impiden guardar el resto de la hoja: el valor se ajusta al límite o se queda el guardado.
+- Añadir o quitar una fila (idiomas, habilidades de una amenaza, opciones de una complicación, armas de un kit) conserva lo que se acababa de escribir en esa lista.
+- En «Marcas gratuitas» se puede escribir `+3` o `-2`.
+
+Falta repetirlo en Foundry: cambiar cada campo, cerrar, reabrir y comprobar, como Director y como jugador.
+
 ## Sin probar
 - Foundry 13.
 - Arrastrar con el ratón de verdad: lo probado es el evento de soltar, que es lo que ejecuta el sistema.

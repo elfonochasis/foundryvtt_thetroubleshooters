@@ -154,7 +154,7 @@
     <div class="tts-vineta tts-experiencia">
       <h2 class="tts-rotulo"><span>{{localize "TTS.AfterAdventure"}}</span></h2>
       <p>{{localize "TTS.XpSummary" m=marcas f=s.free}}</p>
-      {{#if edicion}}<p class="tts-mini">{{localize "TTS.FreeMarksField"}} <input type="number" name="system.free" value="{{fuente.free}}" min="0" max="20" data-delta></p>{{/if}}
+      {{#if edicion}}<p class="tts-mini">{{localize "TTS.FreeMarksField"}} <input type="text" inputmode="numeric" class="tts-num" name="system.free" value="{{fuente.free}}" min="0" max="20" data-delta></p>{{/if}}
       <div class="tts-botonera"><button type="button" class="tts-boton rojo" data-action="tras"><i class="fa-solid fa-graduation-cap"></i> {{localize "TTS.AfterDo"}}</button><button type="button" class="tts-boton" data-action="inactividad"><i class="fa-solid fa-umbrella-beach"></i> {{localize "TTS.Downtime"}}</button>{{#if editable}}<button type="button" class="tts-boton" data-action="crear"><i class="fa-solid fa-passport"></i> {{localize "TTS.Create.Again"}}</button>{{/if}}</div>
     </div>
   </section>

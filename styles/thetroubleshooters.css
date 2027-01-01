@@ -24,7 +24,7 @@
 .thetroubleshooters :where(.window-content) button[disabled]{opacity:.45;cursor:default}
 .thetroubleshooters :where(.window-content) :is(input[type=text],input[type=number],input[type=search],select,textarea){height:34px;width:100%;min-width:0;padding:0 8px;background:var(--tts-blanco);color:var(--tts-tinta);border:2px solid var(--tts-tinta);border-radius:4px}
 .thetroubleshooters :where(.window-content) textarea{height:auto;min-height:34px;padding:6px 8px;resize:vertical;field-sizing:content}
-.thetroubleshooters :where(.window-content) input[type=number]{appearance:textfield;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
+.thetroubleshooters :where(.window-content) input:is([type=number],.tts-num){appearance:textfield;text-align:center;font-weight:700;font-variant-numeric:tabular-nums}
 .thetroubleshooters :where(.window-content) input[type=number]::-webkit-inner-spin-button{appearance:none}
 .thetroubleshooters :where(.window-content) select option{background:var(--tts-blanco);color:var(--tts-tinta)}
 .thetroubleshooters :where(.window-content) input::placeholder{color:var(--tts-gris);opacity:.8}

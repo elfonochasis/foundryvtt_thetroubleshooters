@@ -16,9 +16,9 @@
     <label class="tts-campo"><span>{{localize "TTS.Vitality"}}</span><input type="number" name="system.vitality.max" value="{{fuente.vitality.max}}" min="0"></label>
     <label class="tts-campo"><span>{{localize "TTS.Initiative"}}</span><input type="number" name="system.initiative" value="{{fuente.initiative}}" min="0"></label>
     <label class="tts-check"><input type="checkbox" name="system.rollsInit" {{checked s.rollsInit}}><span>{{localize "TTS.InitiativeRolls"}}</span></label>
-    <label class="tts-campo"><span>{{localize "TTS.Defense"}}</span><input type="number" name="system.defense" value="{{fuente.defense}}" min="0"></label>
-    <label class="tts-campo"><span>{{localize "TTS.Skill.basic"}}</span><input type="number" name="system.basic" value="{{fuente.basic}}" min="0"></label>
-    <label class="tts-campo"><span>{{localize "TTS.Skill.specialist"}}</span><input type="number" name="system.specialist" value="{{fuente.specialist}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Defense"}}</span><input type="number" name="system.defense" value="{{fuente.defense}}" min="0" max="200"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Skill.basic"}}</span><input type="number" name="system.basic" value="{{fuente.basic}}" min="0" max="200"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Skill.specialist"}}</span><input type="number" name="system.specialist" value="{{fuente.specialist}}" min="0" max="200"></label>
     <label class="tts-campo"><span>{{localize "TTS.ProtectionDice"}}</span><input type="number" name="system.protection.dice" value="{{fuente.protection.dice}}" min="0"></label>
     <label class="tts-campo"><span>{{localize "TTS.ProtectionLabel"}}</span><input type="text" name="system.protection.label" value="{{s.protection.label}}"></label>
     <label class="tts-campo"><span>{{localize "TTS.FlipsMax"}}</span><input type="number" name="system.flips.max" value="{{fuente.flips.max}}" min="0"></label>
@@ -53,7 +53,7 @@
   <div class="tts-habs-npc">
     <button type="button" class="tts-boton" data-action="tirar" data-k="basic"><b>{{s.basic}}</b> {{localize "TTS.Skill.basic"}}</button>
     {{#if s.specialist}}<button type="button" class="tts-boton" data-action="tirar" data-k="specialist"><b>{{s.specialist}}</b> {{localize "TTS.Skill.specialist"}}</button>{{/if}}
-    {{#each s.skills}}{{#if ../edicion}}<span class="tts-fila"><input type="text" name="system.skills.{{@index}}.name" value="{{name}}" aria-label="{{localize 'TTS.SkillLabel'}}"><input type="number" name="system.skills.{{@index}}.value" value="{{value}}" min="0" aria-label="%"><button type="button" class="tts-icono" data-action="lista" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></span>
+    {{#each s.skills}}{{#if ../edicion}}<span class="tts-fila"><input type="text" name="system.skills.{{@index}}.name" value="{{name}}" aria-label="{{localize 'TTS.SkillLabel'}}"><input type="number" name="system.skills.{{@index}}.value" value="{{value}}" min="0" max="200" aria-label="%"><button type="button" class="tts-icono" data-action="lista" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></span>
     {{else}}<button type="button" class="tts-boton color" data-action="tirar" data-l="{{name}}" data-v="{{value}}"><b>{{value}}</b> {{name}}</button>{{/if}}{{/each}}
     {{#if edicion}}<button type="button" class="tts-boton mini" data-action="lista" data-q="mas"><i class="fa-solid fa-plus"></i> {{localize "TTS.AddSkill"}}</button>{{/if}}
   </div>

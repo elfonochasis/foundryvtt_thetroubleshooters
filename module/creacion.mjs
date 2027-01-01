@@ -37,7 +37,7 @@ export class Creacion extends HandlebarsApplicationMixin(ApplicationV2) {
     e.tal = marc("tal"); const otro = v("talOtro"); if (otro && !e.tal.includes(otro)) e.tal.push(otro); const otro2 = v("talOtro2"); if (otro2 && !e.tal.includes(otro2)) e.tal.push(otro2);
     e.com = marc("com"); const co = v("comOtra"); if (co && !e.com.includes(co)) e.com.push(co);
     e.kits = [0, 1, 2, 3, 4].map(i => v(`kit${i}`)); e.firma = Number(f.querySelector('[name="firma"]:checked')?.value ?? 0); e.firmaNota = v("firmaNota"); e.hooks = marc("hook");
-    e.vit = Math.max(1, Math.trunc(Number(v("vit"))) || 4); e.lenguas = [0, 1, 2, 3, 4].map(i => v(`len${i}`)); e.materna = v("materna"); e.look = v("look"); e.met = v("met"); e.personality = v("personality"); e.name = v("name") || this.actor.name; e.libre = !!f.querySelector('[name="libre"]')?.checked;
+    e.vit = Math.max(1, Math.min(20, Math.trunc(Number(v("vit"))) || 4)); e.lenguas = [0, 1, 2, 3, 4].map(i => v(`len${i}`)); e.materna = v("materna"); e.look = v("look"); e.met = v("met"); e.personality = v("personality"); e.name = v("name") || this.actor.name; e.libre = !!f.querySelector('[name="libre"]')?.checked;
     for (const k of Object.keys(e.bio)) { const i = f.querySelector(`[name="bio.${k}"]`); if (i) e.bio[k] = i.value; }
   }
   /** Idiomas adicionales: por la habilidad, y uno más por Políglota y por Doble nacionalidad (páginas 34, 67 y 72). */

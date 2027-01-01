@@ -38,7 +38,7 @@
   {{#each s.weapons}}<fieldset class="tts-rejilla tts-arma-kit">
     <label class="tts-campo ancho"><span>{{localize "TTS.Name"}}</span><input type="text" name="system.weapons.{{@index}}.name" value="{{name}}"></label>
     <label class="tts-campo"><span>{{localize "TTS.SkillLabel"}}</span><select name="system.weapons.{{@index}}.skill">{{selectOptions ../armasHab selected=skill}}</select></label>
-    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.weapons.{{@index}}.damage" value="{{damage}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.weapons.{{@index}}.damage" value="{{damage}}" min="0" max="30"></label>
     <label class="tts-campo"><span>{{localize "TTS.ReloadRange"}}</span><input type="text" name="system.weapons.{{@index}}.reload" value="{{reload}}" placeholder="9-0"></label>
     <label class="tts-campo"><span>{{localize "TTS.ShortRange"}}</span><input type="number" name="system.weapons.{{@index}}.short" value="{{short}}" min="0"></label>
     <label class="tts-campo ancho"><span>{{localize "TTS.Tags"}}</span><multi-checkbox name="system.weapons.{{@index}}.tags">{{selectOptions ../etiquetas selected=tags}}</multi-checkbox></label>
@@ -50,8 +50,8 @@
 
   {{#if es.weapon}}<fieldset class="tts-rejilla">
     <label class="tts-campo"><span>{{localize "TTS.SkillLabel"}}</span><select name="system.skill">{{selectOptions armasHab selected=s.skill}}</select></label>
-    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.damage" value="{{fuente.damage}}" min="0"></label>
-    {{#if npc}}<label class="tts-campo"><span>{{localize "TTS.AttackValue"}}</span><input type="number" name="system.value" value="{{fuente.value}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.damage" value="{{fuente.damage}}" min="0" max="30"></label>
+    {{#if npc}}<label class="tts-campo"><span>{{localize "TTS.AttackValue"}}</span><input type="number" name="system.value" value="{{fuente.value}}" min="0" max="200"></label>
     <label class="tts-campo"><span>{{localize "TTS.AttackUses"}}</span><input type="number" name="system.uses" value="{{fuente.uses}}" min="1"></label>{{/if}}
     <label class="tts-campo"><span>{{localize "TTS.ReloadRange"}}</span><input type="text" name="system.reload" value="{{s.reload}}" placeholder="9-0"></label>
     <label class="tts-campo"><span>{{localize "TTS.ShortRange"}}</span><input type="number" name="system.short" value="{{fuente.short}}" min="0"></label>
