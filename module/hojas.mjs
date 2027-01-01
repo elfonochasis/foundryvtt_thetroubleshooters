@@ -40,7 +40,7 @@ function delFormulario(ev, form, datos, previo) {
 /** Una lista tal como está escrita ahora: al pulsar «añadir» o «quitar», lo recién tecleado puede no haberse guardado todavía. */
 function listaViva(hoja, c) { const f = hoja.form; return (f && hoja.isEditable ? hoja._processFormData(null, f, new foundry.applications.ux.FormDataExtended(f)).system?.[c] : null) ?? hoja.document.system.toObject()[c]; }
 const nivelDe = v => (v >= 75 ? "as" : v >= 65 ? "alta" : v >= 45 ? "media" : "baja");
-const pips = (n, v) => Array.from({ length: n }, (_, i) => ({ n: i + 1, on: i < v }));
+const pips = (n, v) => Array.from({ length: Math.min(200, n) }, (_, i) => ({ n: i + 1, on: i < v }));
 const ICONO_ESTADO = k => icono(`st-${k}`);
 /** Quien solo mira puede moverse por la hoja y abrir los objetos: Foundry apaga todos los botones. */
 const mira = el => el.querySelectorAll('[data-action="ir"],[data-action="abrir"]').forEach(b => { b.disabled = false; });
@@ -117,7 +117,7 @@ export class HojaPersonaje extends Base {
       armas: this.armas(), proteccion: s.protection,
       talentos: await Promise.all(de("talent").map(async i => ({ id: i.id, name: i.name, img: i.img, s: i.system, html: await enriquecer(i, i.system.description), pips: i.system.learned ? null : pips(i.system.cost, i.system.marks), cumple: cumple(a, i) }))),
       complicaciones: de("complication").map(i => ({ id: i.id, name: i.name, s: i.system, resumen: i.resumen, opciones: i.system.options.map((o2, n) => ({ ...o2, i: n })) })),
-      huecos: Array.from({ length: Math.max(5, activos.length) }, (_, i) => (activos[i] ? kit(activos[i]) : { vacio: true, n: i + 1 })), sobran: activos.length > 5, guardados: kits.filter(i => !i.system.active).map(kit),
+      huecos: Array.from({ length: Math.min(200, Math.max(5, activos.length)) }, (_, i) => (activos[i] ? kit(activos[i]) : { vacio: true, n: i + 1 })), sobran: activos.length > 5, guardados: kits.filter(i => !i.system.active).map(kit),
       lenguas: s.languages.map((l, i) => ({ ...l, i, pips: l.known ? null : pips(s.langMax, l.marks) })), hooks: HOOKS.map(k => ({ k, l: t(`Hook.${k}`), tip: t(`HookText.${k}`), on: s.hooks.includes(k) })).filter(h => this.edicion || h.on),
       marcas: SKILL_KEYS.filter(k => s.skills[k].mark).length, notas: await enriquecer(a, s.notes), historia: await enriquecer(a, s.biography),
       secciones: [["accion", "fa-bolt"], ["habilidades", "fa-list-check"], ["talentos", "fa-star"], ["equipo", "fa-suitcase"], ["datos", "fa-passport"]].map(([k, i]) => ({ k, i, l: t(`Section.${k}`) }))
