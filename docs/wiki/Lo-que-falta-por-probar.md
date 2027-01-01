@@ -14,20 +14,23 @@ Con un Director y, después, con un jugador conectado mientras otro Director seg
 - **Macros** de habilidad desde la barra, atajos de teclado, ajustes y botones de los controles de escena registrados.
 - **Como jugador:** ve su hoja y sus botones, no ve los del objetivo ni los del Director, y las operaciones que no puede hacer viajan al Director conectado y vuelven.
 
-## Fallos que salieron en esa prueba y ya están corregidos
+## Fallos que salieron en esa prueba, corregidos y vueltos a probar en Foundry
 - «Improvisar un personaje» no creaba nada.
-- Atacar a un Esbirro o Subalterno pedía una defensa que no tienen; ahora el impacto se resuelve solo.
+- Atacar a un Esbirro o Subalterno pedía una defensa que no tienen; ahora el impacto se resuelve solo, y con buen Karma se ofrece dejarlo Fuera de combate.
 - La ficha del tablero conservaba el nombre «Pasaporte en blanco» tras la creación.
 - Quitar Agotado o Intoxicado desde la ficha del tablero dejaba la Vitalidad máxima reducida.
 - Las armas no se podían arrastrar a la barra de macros.
 - Se ofrecía dar la vuelta a una tirada aunque el resultado volteado fuera un fallo.
 
+## Probado después, con la versión 1.0.3
+- Un combate de dos rondas contra un Jefe: daño, absorber con la protección, perder Vitalidad, deshacer y quedar Herido en su lugar; las acciones del turno se marcan y se limpian al volver el turno.
+- Soltar en la hoja talentos, kits y armas de los compendios; el sexto kit entra guardado.
+- «Tras la aventura» con siete marcas y una gratuita, y las seis actividades del tiempo de inactividad.
+
 ## Sin probar
-- Estas correcciones, en Foundry: están cubiertas por las pruebas automáticas, pero no he podido actualizar el sistema del mundo local.
 - Foundry 13.
-- Arrastrar con el ratón desde los compendios a la hoja (sí el resultado de soltar una macro).
-- Un combate completo con el Director humano pulsando los botones del objetivo.
-- Tiempo de inactividad y «Tras la aventura» con todas sus opciones.
+- Arrastrar con el ratón de verdad: lo probado es el evento de soltar, que es lo que ejecuta el sistema.
+- Un jugador atacando mientras un Director humano pulsa los botones del objetivo. Cada mitad está probada por separado.
 - Módulos de terceros.
 
 `tools/revisar-en-foundry.js` se pega en la consola del navegador y repasa varios de estos puntos.
