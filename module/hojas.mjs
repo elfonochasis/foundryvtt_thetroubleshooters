@@ -51,6 +51,7 @@ class Base extends HandlebarsApplicationMixin(ActorSheetV2) {
   async _onRender(ctx, o) {
     await super._onRender(ctx, o); const el = this.element; mira(el); el.dataset.modo = this.edicion ? "edicion" : "juego";
     el.querySelectorAll("[data-item-id][draggable='true']").forEach(x => x.addEventListener("dragstart", ev => { const i = this.item(x); if (i) ev.dataTransfer.setData("text/plain", JSON.stringify(i.toDragData())); }));
+    el.querySelectorAll("[data-arma]").forEach(x => { x.draggable = true; x.addEventListener("dragstart", ev => ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "ttsWeapon", name: x.dataset.arma }))); });
     el.querySelectorAll("[data-tira-k]").forEach(x => { x.draggable = true; x.addEventListener("dragstart", ev => ev.dataTransfer.setData("text/plain", JSON.stringify({ type: "ttsSkill", k: x.dataset.tiraK, name: nomSkill(x.dataset.tiraK) }))); });
     // Clic derecho resta en los contadores; Intro y Espacio pulsan lo que no es un botón.
     el.querySelectorAll("[data-resta]").forEach(b => b.addEventListener("contextmenu", ev => { ev.preventDefault(); const [k, min] = b.dataset.resta.split("|"), v = foundry.utils.getProperty(this.actor, k); this.actor.update({ [k]: Math.max(Number(min ?? 0), v - 1) }); }));

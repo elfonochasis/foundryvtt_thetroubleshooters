@@ -15,6 +15,7 @@ DeleteAsk|¿Borrar «{n}»?
 Browse|Ver el compendio
 NewItem|{n} sin nombre
 NotFound|{a} no tiene «{n}».
+NotInPack|No encuentro ese personaje en el compendio de amenazas.
 SelectActor|Selecciona tu ficha en el mapa o asigna un personaje a tu usuario.
 NeedGM|Hace falta que el Director esté conectado.
 NoPack|No se encuentra ese compendio.

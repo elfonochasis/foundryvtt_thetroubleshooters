@@ -38,7 +38,7 @@ const chat = []; const guarda = () => chat.push(`<li class="chat-message tts-cha
 ficha(ines, 0, 0); ficha(maton, 100, 0); game.user.targets = new Set([maton.ficha]);
 sim.dados.push(55); await B.tirar(ines, "investigation", { rapido: true }); guarda();
 sim.dados.push(14); await B.atacar(ines, B.armas(ines).find(w => w.name === "Pistola de bolsillo").ref, { rapido: true }); const atq = ultimo();
-await pulsar(B, atq, "sinDefensa"); guarda(); sim.dados.push(6, 4, 2, 5, 3); await pulsar(B, ultimo(), "dano"); guarda();
+guarda(); sim.dados.push(6, 4, 2, 5, 3); await pulsar(B, ultimo(), "dano"); guarda();
 sim.dados.push(81); await B.tirar(largo, "vehicles", { rapido: true }); guarda();
 mas("chat", `<ol class="chat" style="list-style:none;margin:0">${chat.slice(0, 2).join("")}</ol><ol class="chat" style="list-style:none;margin:0;position:absolute;left:330px;top:0">${chat.slice(2).join("")}</ol>`, 680, 560, 0);
 // Desafío y duelo, de principio a fin

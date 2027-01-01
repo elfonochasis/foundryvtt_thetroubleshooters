@@ -44,8 +44,9 @@ async function dialogo(a, titulo, valor, k, o) {
 function vista(s, m) {
   const a = deUuid(s.a), ev = R.evalua(s.n, s.valor, s.mod, s.porc), ab = !s.cerrado, B = [];
   if (ab && a) {
-    const volteada = R.voltear(s.n), cambia = volteada !== s.n;
-    if (!s.volteo && cambia && !s.sinVuelta) {
+    const volteada = R.voltear(s.n), cambia = volteada !== s.n, sirve = R.evalua(volteada, s.valor, s.mod, s.porc).exito;
+    // Solo se ofrece si la tirada volteada acierta: voltear a un fallo no ayuda a nadie (el Gafe va aparte).
+    if (!s.volteo && cambia && sirve && !s.sinVuelta) {
       if (a.esPJ) { for (const i of talentos(a, s.k, s.ctx)) B.push({ do: "voltear", por: i.id, icon: "fa-solid fa-rotate", l: t("FlipTalent", { n: i.name, r: volteada }), tip: t("FlipTalentTip") }); B.push({ do: "voltear", por: "ph", icon: "fa-solid fa-rotate", l: t("FlipPH", { r: volteada, c: GASTAR.flip }) }); if (a.has("mortal") && s.ctx === "ataque") B.push({ do: "voltear", por: "mortal", icon: "fa-solid fa-skull", l: t("FlipMortal", { r: volteada }) }); }
       else if (a.system.flips?.value > 0) B.push({ do: "voltear", por: "npc", icon: "fa-solid fa-rotate", l: t("FlipNPC", { r: volteada, n: a.system.flips.value }), for: "gm" });
     }

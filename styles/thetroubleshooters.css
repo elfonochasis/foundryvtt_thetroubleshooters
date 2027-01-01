@@ -402,3 +402,6 @@
 .tts-chat .tts-resultado{display:flex;flex-wrap:wrap;gap:2px 10px}
 .tts-chat .tts-veredicto{flex:1 1 auto}.tts-chat .tts-veredicto strong{overflow-wrap:normal}
 .thetroubleshooters .tts-accion{margin-top:36px}
+.thetroubleshooters multi-checkbox label{font-size:14px;font-weight:400;color:var(--tts-tinta)}
+.thetroubleshooters [draggable=true]{cursor:grab}
+.thetroubleshooters button[draggable=true],.thetroubleshooters [draggable=true] button{cursor:pointer}

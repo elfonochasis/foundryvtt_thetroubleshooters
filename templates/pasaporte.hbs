@@ -48,7 +48,7 @@
 
     <h3 class="tts-cartucho">{{localize "TTS.Declare"}}{{#if proteccion}} <small>{{localize "TTS.ProtectionN" n=proteccion}}</small>{{/if}}</h3>
     <ul class="tts-armas">
-      {{#each armas}}<li class="{{#if empty}}vacia{{/if}}">
+      {{#each armas}}<li class="{{#if empty}}vacia{{/if}}" data-arma="{{name}}">
         <button type="button" class="tts-ataque" data-action="atacar" data-ref="{{ref}}" {{#if empty}}disabled{{/if}} aria-label="{{localize 'TTS.AttackWith' n=name}}"><b>{{pct}}<small>%</small></b></button>
         <div class="tts-arma-txt"><strong>{{name}}</strong>{{#if kit}} <small>{{kit}}</small>{{/if}}<span>{{etq}}{{#if note}} · {{note}}{{/if}}</span></div>
         <span class="tts-dano" data-tooltip="{{localize 'TTS.DamageTip'}}">{{damage}}<small>dX</small></span>

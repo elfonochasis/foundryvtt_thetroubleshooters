@@ -5,7 +5,7 @@ export class TTSActor extends Actor {
   static getDefaultArtwork(d) { const pj = d.type !== "npc"; return { img: pj ? `${RUTA}/assets/arte/retrato.svg` : icono("tk-npc"), texture: { src: icono(pj ? "tk-character" : "tk-npc") } }; }
   async _preCreate(d, o, u) {
     if (await super._preCreate(d, o, u) === false) return false; const pj = this.type === "character";
-    if (!d.prototypeToken) this.updateSource({ prototypeToken: { actorLink: pj, disposition: pj ? 1 : -1, sight: { enabled: pj }, displayName: 20, displayBars: pj ? 20 : 40, bar1: { attribute: "vitality" }, bar2: { attribute: pj ? "story" : null } } });
+    if (!d.prototypeToken) this.updateSource({ prototypeToken: { actorLink: pj, disposition: pj ? 1 : -1, sight: { enabled: pj }, displayName: 20, displayBars: pj ? 20 : 40, bar1: { attribute: "vitality" }, bar2: { attribute: null } } });
   }
   /** v14 pide los datos de tirada antes de calcular los derivados. */
   getRollData() { const k = this.system?.skills; return { ...super.getRollData(), ...(k && !Array.isArray(k) ? Object.fromEntries(Object.entries(k).map(([c, v]) => [c, v?.value ?? 0])) : {}) }; }
@@ -21,6 +21,11 @@ export class TTSActor extends Actor {
   }
   /** Gana o gasta Puntos de Historia dentro del límite (página 104). Devuelve lo que cambió de verdad. */
   async historia(n) { if (!this.esPJ || !n) return 0; const v = this.system.story.value, w = Math.max(0, Math.min(PH.max, v + n)); if (w !== v) await this.update({ "system.story.value": w }); return w - v; }
+  /** La ficha del prototipo sigue al nombre del actor mientras nadie la haya rebautizado. */
+  async _preUpdate(c, o, u) {
+    if (await super._preUpdate(c, o, u) === false) return false;
+    if (c.name && c.name !== this.name && this.prototypeToken?.name === this.name && c.prototypeToken?.name === undefined) foundry.utils.setProperty(c, "prototypeToken.name", c.name);
+  }
   async _onUpdate(c, o, u) {
     super._onUpdate(c, o, u); if (game.user !== game.users.activeGM || !lee("automate")) return;
     if (c.system?.vitality?.value !== undefined) for (const x of game.combat?.combatants.filter(q => q.actor === this) ?? []) { const fuera = this.system.vitality.value <= 0 || this.has("out") || this.has("dead"); if (x.defeated !== fuera) await x.update({ defeated: fuera }); }

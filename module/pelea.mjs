@@ -56,7 +56,7 @@ export async function atacar(a, ref, { rapido = false } = {}) {
     if (ev.karma === "bad" && lee("automate")) { await a.setFlag(ID, "karma", -2); notas.push(t("BadKarmaNext")); }
     await gasta(a, "main"); s.datos.op = op; s.datos.zona = !!s.datos.form?.zona; s.notas = [...(s.notas ?? []), ...notas];
   };
-  return tirar(a, a.esPJ ? w.skill : "ataque", { rapido, ctx: "ataque", titulo: a.esPJ ? `${nomSkill(w.skill)} · ${w.name}` : w.name, valor: w.pct, pre, extra, partesExtra, antes, datos: { arma: w, blancos: bl.map(b => ({ ...b, def: null, sin: false, res: null })) } });
+  return tirar(a, a.esPJ ? w.skill : "ataque", { rapido, ctx: "ataque", titulo: a.esPJ ? `${nomSkill(w.skill)} · ${w.name}` : w.name, valor: w.pct, pre, extra, partesExtra, antes, datos: { arma: w, blancos: bl.map(b => { const x = deUuid(b.uuid); return { ...b, def: null, sin: !!x && !x.esPJ && !x.system.defense, res: null }; }) } });
 }
 /** El resultado del ataque contra cada blanco (página 94): acierta si tiene éxito y supera a la defensa; el empate falla. */
 function resuelve(s) {

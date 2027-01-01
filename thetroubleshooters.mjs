@@ -20,7 +20,7 @@ Hooks.once("init", () => {
   game.thetroubleshooters = { config: C, tirar, atacar, armas, desafio, duelo, pedir, peligro, panel: abrirPanel, crear: a => crearPersonaje(a), macro };
   CONFIG.Actor.documentClass = TTSActor; CONFIG.Item.documentClass = TTSItem; CONFIG.Combat.documentClass = TTSCombat; CONFIG.Combat.initiative = { formula: "1d100", decimals: 0 };
   Object.assign(CONFIG.Actor.dataModels, ACTORS); Object.assign(CONFIG.Item.dataModels, ITEMS); CONFIG.queries[QUERY] = alPreguntar;
-  CONFIG.Actor.trackableAttributes = { character: { bar: ["vitality", "story"], value: [] }, npc: { bar: ["vitality"], value: ["initiative", "defense"] } };
+  CONFIG.Actor.trackableAttributes = { character: { bar: ["vitality"], value: ["story.value"] }, npc: { bar: ["vitality"], value: ["initiative", "defense"] } };
   configurarEstados(Object.keys(C.ESTADOS).map(id => ({ id, name: `TTS.State.${id}`, img: C.icono(`st-${id}`) }))); Object.assign(CONFIG.specialStatusEffects ?? {}, { DEFEATED: "out", BLIND: "blinded" });
 
   const { DocumentSheetConfig } = foundry.applications.apps, hoja = (doc, clase, types, label) => DocumentSheetConfig.registerSheet(doc, ID, clase, { types, makeDefault: true, label });

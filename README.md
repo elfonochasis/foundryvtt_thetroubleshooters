@@ -22,7 +22,7 @@ https://github.com/elfonochasis/foundryvtt_thetroubleshooters/releases/latest/do
 
 Cada commit en `main` publica una versión nueva y Foundry avisa de la actualización.
 
-> Las reglas están comprobadas con los ejemplos del manual en pruebas automáticas, pero **el sistema aún no se ha abierto en un Foundry real**. En [Lo que falta por probar](docs/wiki/Lo-que-falta-por-probar.md) está la lista.
+> Las reglas están comprobadas con los ejemplos del manual en pruebas automáticas, y el sistema se ha probado en Foundry 14.371 con un Director y un jugador. En [Lo que falta por probar](docs/wiki/Lo-que-falta-por-probar.md) está lo probado y lo que falta.
 
 La [wiki](https://github.com/elfonochasis/foundryvtt_thetroubleshooters/wiki) explica cómo se usa en Foundry: la hoja, las tiradas, las herramientas del Director y los ajustes.
 

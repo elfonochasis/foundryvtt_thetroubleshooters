@@ -22,7 +22,7 @@ export class Mesa extends HandlebarsApplicationMixin(ApplicationV2) {
       gratuitas() { return repartir(); }, pedir() { return pedir(); }, desafio() { return desafio(); }, duelo() { return duelo(); }, peligro() { return peligro(); },
       async finPelea() { if (await confirma(t("FightOver"), t("FightOverAsk"))) { await delegar("finPelea", { ids: enEscena() }); if (game.combat) await game.combat.delete(); } },
       escena() { return delegar("escenaNueva", { ids: enEscena() }); }, tabla(ev, el) { return tiraTabla(el.dataset.k); }, pack(ev, el) { return abrirPack(el.dataset.k); },
-      async improvisa(ev, el) { const d = (await todos("amenazas")).find(x => x.system.key === el.dataset.k); if (!d) return; const o = d.toObject(); delete o._id; delete o.folder; const a = await Actor.implementation.create(o); return a?.sheet.render({ force: true }); },
+      async improvisa(ev, el) { const d = (await todos("amenazas")).find(x => x.name.slugify({ strict: true }) === el.dataset.k); if (!d) return void ui.notifications.warn(t("NotInPack")); const o = d.toObject(); delete o._id; delete o.folder; const a = await Actor.implementation.create(o); return a?.sheet.render({ force: true }); },
       async limpia() { if (await confirma(t("Panel.ClearClues"), t("Panel.ClearCluesAsk"))) return delegar("limpiaPistas", {}); }
     }
   };

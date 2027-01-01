@@ -38,7 +38,7 @@ test("tirada: éxito, fallo, dobles y dar la vuelta", async () => {
 test("ataque, defensa, daño y deshacer", async () => {
   const a = await crea("Peleona", "atleta-de-elite"), malo = recluta("amenazas", "Matón de Octopus", null);
   ficha(a, 0, 0); ficha(malo, 100, 0); game.user.targets = new Set([malo.ficha]);
-  sim.dados.push(12); await B.atacar(a, B.armas(a)[0].ref, { rapido: true }); await pulsar(B, ultimo(), "sinDefensa");
+  sim.dados.push(12); await B.atacar(a, B.armas(a)[0].ref, { rapido: true });
   sim.dados.push(6, 5, 4, 1); await pulsar(B, ultimo(), "dano"); const d = ultimo(), v = malo.system.vitality.value;
   assert.ok(botones(B, d).includes("aplicar")); await pulsar(B, d, "aplicar");
   assert.ok(malo.system.vitality.value < v); await pulsar(B, ultimo(), "deshacer"); assert.equal(malo.system.vitality.value, v);
@@ -86,4 +86,22 @@ test("tras la aventura: una tirada de experiencia sube la habilidad y quita la m
   const a = await crea("Veterana", "explorador-intrepido"); await a.update({ "system.skills.agility.mark": true }); const v = a.valor("agility"); sim.dados.length = 0; sim.respuestas.length = 0;
   sim.respuestas.push({}); sim.dados.push(99, 4); await B.trasLaAventura(a);
   assert.equal(a.system.skills.agility.mark, false); assert.ok(a.valor("agility") > v, `${v} → ${a.valor("agility")}`);
+});
+
+test("un Subalterno sin Defensa recibe el impacto sin esperar a nadie", async () => {
+  const a = await crea("Rápida", "atleta-de-elite"), malo = recluta("amenazas", "Matón de Octopus", null); ficha(a, 0, 0); ficha(malo, 100, 0); game.user.targets = new Set([malo.ficha]);
+  sim.dados.length = 0; sim.dados.push(12); await B.atacar(a, B.armas(a)[0].ref, { rapido: true }); const bs = botones(B, ultimo());
+  assert.ok(bs.includes("dano"), bs.join()); assert.equal(bs.includes("defender"), false); game.user.targets = new Set();
+});
+
+test("no se ofrece dar la vuelta a un fallo", async () => {
+  const a = await crea("Prudente", "periodista-inquisitivo"); sim.dados.length = 0; sim.dados.push(29); await B.tirar(a, "investigation", { rapido: true });
+  assert.equal(botones(B, ultimo()).includes("voltear"), false);
+  sim.dados.push(92); await B.tirar(a, "investigation", { rapido: true }); assert.ok(botones(B, ultimo()).includes("voltear"));
+});
+
+test("Agotado quitado desde la ficha del tablero devuelve la Vitalidad máxima", async () => {
+  const a = await crea("Cansada", "trotamundos"), max = a.system.vitality.max; await B.ponEstado(a, "exhausted", true); assert.ok(a.system.vitality.now < max);
+  await a.toggleStatusEffect("exhausted", { active: false }); assert.equal(a.system.vitality.now, max);
+  await a.toggleStatusEffect("exhausted", { active: true }); assert.ok(a.system.vitality.now < max);
 });

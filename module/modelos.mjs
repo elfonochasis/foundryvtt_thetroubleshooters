@@ -31,6 +31,8 @@ class Personaje extends foundry.abstract.TypeDataModel {
   prepareDerivedData() {
     const k = this.skills, it = this.parent?.items ?? [];
     this.combat = Math.max(k.melee.value, k.ranged.value); this.vitality.formula = R.vitalidad(k.agility.value, this.combat);
+    // Si alguien quita o pone Agotado o Intoxicado desde la ficha del tablero, la cuenta le sigue.
+    const st = this.parent?.statuses; if (st) for (const k of ["exhausted", "intoxicated"]) { if (!st.has(k)) this.stacks[k] = 0; else if (!this.stacks[k]) this.stacks[k] = 1; } 
     this.vitality.now = R.conAgotado(this.vitality.max, this.stacks.exhausted); if (this.vitality.value > this.vitality.now) this.vitality.value = this.vitality.now;
     this.slots = it.filter(i => i.type === "kit" && i.system.active).length; this.protection = it.filter(i => i.type === "kit" && i.system.active && i.system.protection > 0).reduce((a, i) => a + i.system.protection, 0) + (this.stacks.intoxicated > 0 ? 1 : 0);
     this.langMax = it.some(i => i.type === "talent" && i.system.key === "poliglota" && i.system.learned) ? 4 : 5;
@@ -44,7 +46,7 @@ class Amenaza extends foundry.abstract.TypeDataModel {
       basic: n(35, { min: 0, max: 200 }), specialist: n(0, { min: 0, max: 200 }), skills: l(e({ name: s(), value: n(45, { min: 0, max: 200 }) })), stacks: estados(), turn: turno(), page: n(0, { min: 0 }), description: h(), notes: h()
     };
   }
-  prepareDerivedData() { this.vitality.now = R.conAgotado(this.vitality.max, this.stacks.exhausted); this.canWound = ["boss", "lieutenant"].includes(this.tier); this.canMortal = this.tier === "boss"; this.fragile = ["underling", "mook"].includes(this.tier); }
+  prepareDerivedData() { const st = this.parent?.statuses; if (st) for (const k of ["exhausted", "intoxicated"]) { if (!st.has(k)) this.stacks[k] = 0; else if (!this.stacks[k]) this.stacks[k] = 1; } this.vitality.now = R.conAgotado(this.vitality.max, this.stacks.exhausted); this.canWound = ["boss", "lieutenant"].includes(this.tier); this.canMortal = this.tier === "boss"; this.fragile = ["underling", "mook"].includes(this.tier); }
 }
 export const ACTORS = { character: Personaje, npc: Amenaza };
 
