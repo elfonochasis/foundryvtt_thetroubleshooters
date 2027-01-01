@@ -1,0 +1,35 @@
+<div class="tts-raiz tts-panel">
+  <nav class="tts-pestanas" role="tablist">
+    <button type="button" role="tab" data-action="vista" data-k="grupo" aria-selected="{{eq pestana 'grupo'}}"><i class="fa-solid fa-users"></i> {{localize "TTS.Panel.Group"}}</button>
+    <button type="button" role="tab" data-action="vista" data-k="pistas" aria-selected="{{eq pestana 'pistas'}}"><i class="fa-solid fa-table-cells"></i> {{localize "TTS.Panel.Clues"}}</button>
+    <button type="button" role="tab" data-action="vista" data-k="utiles" aria-selected="{{eq pestana 'utiles'}}"><i class="fa-solid fa-toolbox"></i> {{localize "TTS.Panel.Tools"}}</button>
+  </nav>
+  {{#if (eq pestana "grupo")}}
+    {{#if vacio}}<p class="tts-vacio">{{localize "TTS.Panel.Empty"}}</p>{{/if}}
+    <div class="tts-grupo">{{#each pjs}}<article class="tts-vineta tts-pj">
+      <button type="button" class="tts-retrato" data-action="hoja" data-uuid="{{uuid}}" aria-label="{{localize 'TTS.OpenSheet'}} {{name}}"><img src="{{img}}" alt=""></button>
+      <div class="tts-pj-txt"><h3>{{name}}</h3>
+        <p><b>{{localize "TTS.Vitality"}} {{vit.value}}/{{vit.now}}</b> · <b>{{localize "TTS.PH"}} {{ph}}/{{phMax}}</b> <button type="button" class="tts-icono" data-action="ph" data-uuid="{{uuid}}" data-n="-1" aria-label="{{localize 'TTS.Less'}}">−</button><button type="button" class="tts-icono" data-action="ph" data-uuid="{{uuid}}" data-n="1" aria-label="{{localize 'TTS.More'}}">+</button></p>
+        {{#if estados}}<p class="tts-chip mal">{{estados}}</p>{{/if}}
+        <p><em>{{localize "TTS.Hooks"}}:</em> {{ganchos}}</p><p><em>{{localize "TTS.Complications"}}:</em> {{complicaciones}}</p><p><em>{{localize "TTS.Talents"}}:</em> {{talentos}}</p><p><em>{{localize "TTS.Panel.Best"}}:</em> {{mejores}}</p>
+        <p class="tts-mini">{{localize "TTS.Panel.Marks" m=marcas f=libres k=huecos}}</p></div>
+    </article>{{/each}}</div>
+    <h3 class="tts-cartucho">{{localize "TTS.Panel.HooksTaken"}}</h3>
+    <ul class="tts-ganchos-todos">{{#each ganchosTodos}}<li class="{{#unless de}}libre{{/unless}}"><b>{{l}}</b> {{#if de}}{{de}}{{else}}{{localize "TTS.Panel.Free"}}{{/if}}</li>{{/each}}</ul>
+  {{/if}}
+  {{#if (eq pestana "pistas")}}
+    <p class="tts-pista">{{localize "TTS.Panel.CluesHint"}} <button type="button" class="tts-boton mini" data-action="limpia"><i class="fa-solid fa-eraser"></i> {{localize "TTS.Panel.ClearClues"}}</button></p>
+    <div class="tts-tabla-scroll"><table class="tts-pistas"><thead><tr><th>{{localize "TTS.Panel.Clues"}}</th>{{#each pjs}}<th>{{name}}</th>{{/each}}</tr></thead>
+    {{#each grupos}}<tbody><tr class="grupo"><th colspan="99">{{l}}</th></tr>{{#each filas}}<tr><th>{{l}}</th>{{#each celdas}}<td><span class="auto">{{auto}}</span><input type="text" data-pista data-fila="{{../id}}" data-col="{{col}}" value="{{v}}" aria-label="{{../l}}"></td>{{/each}}</tr>{{/each}}</tbody>{{/each}}</table></div>
+  {{/if}}
+  {{#if (eq pestana "utiles")}}
+    <h3 class="tts-cartucho">{{localize "TTS.Panel.Session"}}</h3>
+    <div class="tts-botonera"><button type="button" class="tts-boton rojo" data-action="sesion"><i class="fa-solid fa-play"></i> {{localize "TTS.NewSession"}}</button><button type="button" class="tts-boton" data-action="gratuitas"><i class="fa-solid fa-graduation-cap"></i> {{localize "TTS.FreeMarksTitle"}}</button><button type="button" class="tts-boton" data-action="escena"><i class="fa-solid fa-clapperboard"></i> {{localize "TTS.NewScene"}}</button></div>
+    <h3 class="tts-cartucho">{{localize "TTS.Panel.Rolls"}}</h3>
+    <div class="tts-botonera"><button type="button" class="tts-boton" data-action="pedir"><i class="fa-solid fa-bullhorn"></i> {{localize "TTS.AskRoll"}}</button><button type="button" class="tts-boton" data-action="desafio"><i class="fa-solid fa-list-check"></i> {{localize "TTS.Challenge"}}</button><button type="button" class="tts-boton" data-action="duelo"><i class="fa-solid fa-flag-checkered"></i> {{localize "TTS.Duel"}}</button><button type="button" class="tts-boton" data-action="peligro"><i class="fa-solid fa-bomb"></i> {{localize "TTS.Hazards"}}</button><button type="button" class="tts-boton" data-action="finPelea"><i class="fa-solid fa-flag"></i> {{localize "TTS.FightOver"}}</button></div>
+    <h3 class="tts-cartucho">{{localize "TTS.Panel.Improvise"}}</h3>
+    <div class="tts-botonera">{{#each genericos}}<button type="button" class="tts-boton" data-action="improvisa" data-k="{{k}}"><i class="fa-solid fa-user-plus"></i> {{l}}</button>{{/each}}<button type="button" class="tts-boton" data-action="pack" data-k="amenazas"><i class="fa-solid fa-folder-open"></i> {{localize "TTS.Panel.Threats"}}</button></div>
+    <h3 class="tts-cartucho">{{localize "TTS.Panel.Tables"}}</h3>
+    <div class="tts-botonera"><button type="button" class="tts-boton" data-action="tabla" data-k="diseno"><i class="fa-solid fa-dice"></i> {{localize "TTS.Table.diseno"}}</button><button type="button" class="tts-boton" data-action="tabla" data-k="localizaciones"><i class="fa-solid fa-dice"></i> {{localize "TTS.Table.localizaciones"}}</button><button type="button" class="tts-boton" data-action="tabla" data-k="rasgos"><i class="fa-solid fa-dice"></i> {{localize "TTS.Table.rasgos"}}</button><button type="button" class="tts-boton" data-action="pack" data-k="reglas"><i class="fa-solid fa-book-open"></i> {{localize "TTS.Panel.Screen"}}</button></div>
+  {{/if}}
+</div>

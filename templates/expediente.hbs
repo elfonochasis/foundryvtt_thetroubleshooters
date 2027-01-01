@@ -1,0 +1,67 @@
+<div class="tts-raiz tts-exp{{#if edicion}} edita{{/if}}">
+  <header class="tts-exp-cab">
+    <img src="{{actor.img}}" alt="{{actor.name}}" {{#if editable}}data-action="imagen"{{/if}}>
+    <div>
+      <p class="tts-serie">{{localize "TTS.ThreatFile"}}{{#if s.page}} · {{localize "TTS.PageN" n=s.page}}{{/if}}</p>
+      {{#if edicion}}<textarea class="tts-nombre" name="name" rows="1" aria-label="{{localize 'TTS.Name'}}">{{actor.name}}</textarea>{{else}}<h1 class="tts-nombre">{{actor.name}}</h1>{{/if}}
+      {{#if edicion}}<label class="tts-campo ancho"><span>{{localize "TTS.Tags"}}</span><input type="text" name="system.tags" value="{{s.tags}}"></label>{{else}}<p class="tts-etq">{{s.tags}}</p>{{/if}}
+    </div>
+    {{#if nivel}}<span class="tts-tampon">{{nivel}}</span>{{/if}}
+    {{#if editable}}<button type="button" class="tts-modo tts-icono{{#if edicion}} on{{/if}}" data-action="modo" data-tooltip="{{localize (ifThen edicion 'TTS.ModePlay' 'TTS.ModeEdit')}}" aria-label="{{localize (ifThen edicion 'TTS.ModePlay' 'TTS.ModeEdit')}}"><i class="fa-solid {{ifThen edicion 'fa-dice' 'fa-pen'}}"></i></button>{{/if}}
+  </header>
+
+  {{#if edicion}}<fieldset class="tts-rejilla">
+    <label class="tts-campo"><span>{{localize "TTS.TierLabel"}}</span><select name="system.tier">{{selectOptions niveles selected=s.tier}}</select></label>
+    <label class="tts-campo"><span>{{localize "TTS.FearLabel"}}</span><select name="system.fear">{{selectOptions miedos selected=s.fear}}</select></label>
+    <label class="tts-campo"><span>{{localize "TTS.Vitality"}}</span><input type="number" name="system.vitality.max" value="{{fuente.vitality.max}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Initiative"}}</span><input type="number" name="system.initiative" value="{{fuente.initiative}}" min="0"></label>
+    <label class="tts-check"><input type="checkbox" name="system.rollsInit" {{checked s.rollsInit}}><span>{{localize "TTS.InitiativeRolls"}}</span></label>
+    <label class="tts-campo"><span>{{localize "TTS.Defense"}}</span><input type="number" name="system.defense" value="{{fuente.defense}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Skill.basic"}}</span><input type="number" name="system.basic" value="{{fuente.basic}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Skill.specialist"}}</span><input type="number" name="system.specialist" value="{{fuente.specialist}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ProtectionDice"}}</span><input type="number" name="system.protection.dice" value="{{fuente.protection.dice}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ProtectionLabel"}}</span><input type="text" name="system.protection.label" value="{{s.protection.label}}"></label>
+    <label class="tts-campo"><span>{{localize "TTS.FlipsMax"}}</span><input type="number" name="system.flips.max" value="{{fuente.flips.max}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.MultiAttack"}}</span><input type="number" name="system.multi" value="{{fuente.multi}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Leader"}}</span><input type="number" name="system.leader" value="{{fuente.leader}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Huge"}}</span><input type="text" name="system.huge" value="{{s.huge}}"></label>
+    <label class="tts-check"><input type="checkbox" name="system.beast" {{checked s.beast}}><span>{{localize "TTS.Beast"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.counter" {{checked s.counter}}><span>{{localize "TTS.Tag.counter"}}</span></label>
+  </fieldset>{{else}}
+  <div class="tts-cifras">
+    <div class="tts-vit"><h2>{{localize "TTS.Vitality"}} <b>{{vit.value}}<small>/{{vit.max}}</small></b></h2><div class="tts-golpes">{{#each vit.pips}}<button type="button" class="tts-golpe{{#if on}} on{{/if}}" data-action="vit" data-n="{{n}}" aria-label="{{localize 'TTS.Vitality'}} {{n}}" aria-pressed="{{on}}"><span>{{n}}</span></button>{{/each}}</div></div>
+    <button type="button" class="tts-dato" data-action="iniciativa" data-tooltip="{{localize 'TTS.InitiativeTip'}}"><small>{{localize "TTS.Initiative"}}</small><b>{{ini}}</b></button>
+    {{#if s.defense}}<button type="button" class="tts-dato" data-action="tirar" data-k="defense"><small>{{localize "TTS.Defense"}}</small><b>{{s.defense}}<i>%</i></b></button>{{else}}<div class="tts-dato off" data-tooltip="{{localize 'TTS.NoDefenseTip'}}"><small>{{localize "TTS.Defense"}}</small><b>—</b></div>{{/if}}
+    {{#if s.protection.dice}}<div class="tts-dato"><small>{{localize "TTS.Protection"}}</small><b>{{s.protection.dice}}<i>dR</i></b><em>{{s.protection.label}}</em></div>{{/if}}
+    {{#if s.flips.max}}<div class="tts-dato"><small>{{localize "TTS.Flips"}}</small><b>{{s.flips.value}}<i>/{{s.flips.max}}</i></b><span><button type="button" class="tts-icono" data-action="vuelta" data-n="-1" aria-label="{{localize 'TTS.Less'}}">−</button><button type="button" class="tts-icono" data-action="vuelta" data-n="1" aria-label="{{localize 'TTS.More'}}">+</button></span></div>{{/if}}
+  </div>
+  <p class="tts-mini">{{#if s.multi}}{{localize "TTS.MultiAttackN" n=s.multi}} · {{/if}}{{#if s.leader}}{{localize "TTS.LeaderN" n=s.leader}} · {{/if}}{{#if s.huge}}{{localize "TTS.HugeN" n=s.huge}} · {{/if}}{{#if puede}}{{localize "TTS.CanTake" e=puede}}{{else}}{{localize "TTS.OutAtZero"}}{{/if}}</p>{{/if}}
+
+  {{#if turno}}<div class="tts-turno"><span>{{localize "TTS.YourTurn"}}</span>{{#each turno}}<button type="button" class="tts-chip{{#if on}} on{{/if}}" data-action="accion" data-k="{{k}}" aria-pressed="{{on}}">{{l}}</button>{{/each}}</div>{{/if}}
+
+  <h3 class="tts-cartucho">{{localize "TTS.Attacks"}}</h3>
+  <ul class="tts-armas">{{#each armas}}<li class="{{#if empty}}vacia{{/if}}" {{#if id}}data-item-id="{{id}}"{{/if}}>
+    <button type="button" class="tts-ataque" data-action="atacar" data-ref="{{ref}}" {{#if empty}}disabled{{/if}} aria-label="{{localize 'TTS.AttackWith' n=name}}"><b>{{pct}}<small>%</small></b></button>
+    <div class="tts-arma-txt"><strong>{{name}}{{#if (gt uses 1)}} ({{uses}}){{/if}}</strong><span>{{etq}}{{#if note}} · {{note}}{{/if}}</span></div>
+    <span class="tts-dano">{{damage}}<small>dX</small></span>
+    {{#if jammed}}<span class="tts-chip mal">{{localize "TTS.JammedShort"}}</span>{{else if empty}}<button type="button" class="tts-boton mini" data-action="recargar" data-ref="{{ref}}">{{localize "TTS.Reload"}}</button>{{/if}}
+  </li>{{else}}<li class="tts-vacio">{{localize "TTS.NoAttacks"}}</li>{{/each}}</ul>
+  {{#if edicion}}<p><button type="button" class="tts-boton mini" data-action="nuevo" data-type="weapon"><i class="fa-solid fa-plus"></i> {{localize "TTS.NewAttack"}}</button></p>
+  <ul class="tts-guardados">{{#each actor.items}}<li data-item-id="{{id}}"><img src="{{img}}" alt=""><button type="button" class="tts-enlace" data-action="abrir">{{name}}</button><button type="button" class="tts-icono" data-action="borrar" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></li>{{/each}}</ul>{{/if}}
+
+  <h3 class="tts-cartucho">{{localize "TTS.Skills"}}</h3>
+  <div class="tts-habs-npc">
+    <button type="button" class="tts-boton" data-action="tirar" data-k="basic"><b>{{s.basic}}</b> {{localize "TTS.Skill.basic"}}</button>
+    {{#if s.specialist}}<button type="button" class="tts-boton" data-action="tirar" data-k="specialist"><b>{{s.specialist}}</b> {{localize "TTS.Skill.specialist"}}</button>{{/if}}
+    {{#each s.skills}}{{#if ../edicion}}<span class="tts-fila"><input type="text" name="system.skills.{{@index}}.name" value="{{name}}" aria-label="{{localize 'TTS.SkillLabel'}}"><input type="number" name="system.skills.{{@index}}.value" value="{{value}}" min="0" aria-label="%"><button type="button" class="tts-icono" data-action="lista" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></span>
+    {{else}}<button type="button" class="tts-boton color" data-action="tirar" data-l="{{name}}" data-v="{{value}}"><b>{{value}}</b> {{name}}</button>{{/if}}{{/each}}
+    {{#if edicion}}<button type="button" class="tts-boton mini" data-action="lista" data-q="mas"><i class="fa-solid fa-plus"></i> {{localize "TTS.AddSkill"}}</button>{{/if}}
+  </div>
+
+  <h3 class="tts-cartucho">{{localize "TTS.States"}}</h3>
+  <div class="tts-estados">{{#each estados}}<span class="tts-estado{{#if on}} on{{/if}}"><button type="button" data-action="estado" data-k="{{k}}" data-tooltip="{{tip}}" aria-pressed="{{on}}"><img src="{{i}}" alt=""> {{l}}{{#if acum}}{{#if n}} <b>×{{n}}</b>{{/if}}{{/if}}</button>{{#if acum}}{{#if n}}<button type="button" class="menos" data-action="estado" data-k="{{k}}" data-n="-1" aria-label="{{localize 'TTS.Less'}} {{l}}">−</button>{{/if}}{{/if}}</span>{{/each}}</div>
+
+  <h3 class="tts-cartucho">{{localize "TTS.Description"}}</h3>
+  {{#if editable}}<prose-mirror name="system.description" value="{{fuente.description}}" toggled compact>{{{descripcion}}}</prose-mirror>{{else}}<div class="tts-texto">{{{descripcion}}}</div>{{/if}}
+  {{#if gm}}<h3 class="tts-cartucho">{{localize "TTS.Notes"}}</h3><prose-mirror name="system.notes" value="{{fuente.notes}}" toggled compact>{{{notas}}}</prose-mirror>{{/if}}
+</div>

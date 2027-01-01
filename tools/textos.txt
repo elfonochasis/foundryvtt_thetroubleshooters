@@ -1,0 +1,750 @@
+# clave|texto. tools/textos.mjs lo convierte en lang/es.json. Las claves con punto se anidan.
+SheetCharacter|Pasaporte del personaje
+SheetNPC|Expediente de amenaza
+SheetItem|Hoja de objeto
+Passport|Pasaporte
+ThreatFile|Expediente sobre la amenaza
+TheTable|La mesa
+Name|Nombre
+Accept|Aceptar
+Roll|Tirar
+Less|Menos
+More|Más
+Delete|Borrar
+DeleteAsk|¿Borrar «{n}»?
+Browse|Ver el compendio
+NewItem|{n} sin nombre
+NotFound|{a} no tiene «{n}».
+SelectActor|Selecciona tu ficha en el mapa o asigna un personaje a tu usuario.
+NeedGM|Hace falta que el Director esté conectado.
+NoPack|No se encuentra ese compendio.
+OpenMySheet|Abrir mi Pasaporte
+OpenSheet|Abrir el Pasaporte de
+Sections|Secciones del Pasaporte
+ModeEdit|Editar
+ModePlay|Volver a jugar
+ChangePortrait|Cambiar el retrato
+PageN|pág. {n}
+Description|Descripción
+Notes|Notas
+Biography|Trasfondo
+ToChat|Enseñar en el chat
+Pending|pendiente
+Requires|Requiere
+Tags|Etiquetas
+PH|PH
+Section.accion|¡Acción!
+Section.habilidades|Habilidades
+Section.talentos|Talentos y complicaciones
+Section.equipo|Visados y equipo
+Section.datos|Datos personales
+Vitality|Vitalidad
+VitalityMax|Vitalidad máxima
+VitalityFormula|Según las habilidades: {n}
+VitalityFormulaTip|4 de base; 5 con Agilidad o una habilidad de combate a 45; 6 con una de ellas a 65; 7 con las dos a 65 (página 34).
+VitalityUp|La Vitalidad máxima sube a {n}.
+ExhaustedHalf|Agotado: la máxima de {m} está reducida.
+StoryPoints|Puntos de Historia
+StoryUse|Ganar o gastar
+StoryBonus|+{n} al empezar la próxima sesión
+StoryEarn|¿Qué ha pasado?
+StoryAmount|Cantidad
+StoryWhy|Motivo
+StoryHint|La cantidad solo hace falta para pistas (de 1 a 4), equipo, talentos y «otro motivo». El Director puede devolver los puntos desde el chat.
+StoryGain|+{n} Puntos de Historia
+StorySpend|−{n} Puntos de Historia
+StoryCap|No se pueden tener más de {m}.
+StoryRefund|Devolver los puntos
+StoryRefundTip|Si la propuesta no encaja en la aventura, el Director devuelve los Puntos de Historia.
+StoryRefunded|El Director ha devuelto {n}.
+StoryTakeBack|Retirar los puntos
+StoryTaken|El Director ha retirado {n}.
+NoPH|No tienes Puntos de Historia suficientes.
+Earn.captured|Te capturan
+Earn.signature|Tu equipo de Marca personal se pierde
+Earn.entertain|Entretienes a la mesa
+Spend.clue|Obtener una pista (1 a 4)
+Spend.minor|Añadir algo menor a la escena
+Spend.major|Añadir algo importante a la escena
+Spend.kit|Conseguir un kit de equipo
+Spend.talent|Activar un talento
+Spend.other|Otro motivo
+SkillLabel|Habilidad
+Skills|Habilidades
+SkillsHint|Clic para tirar, Mayús+clic sin preguntas. La casilla es la marca de experiencia.
+Skill.agility|Agilidad
+Skill.alertness|Alerta
+Skill.search|Buscar
+Skill.science|Ciencia
+Skill.ranged|Combate a distancia
+Skill.contacts|Contactos
+Skill.credit|Crédito
+Skill.electronics|Electrónica
+Skill.charm|Encanto
+Skill.entertainment|Entretenimiento
+Skill.status|Estatus
+Skill.strength|Fuerza
+Skill.willpower|Fuerza de voluntad
+Skill.humanities|Humanidades
+Skill.languages|Idiomas
+Skill.engineering|Ingeniería
+Skill.investigation|Investigación
+Skill.machinery|Maquinaria
+Skill.medicine|Medicina
+Skill.prestidigitation|Prestidigitación
+Skill.redTape|Papeleo
+Skill.melee|Pelea
+Skill.endurance|Resistencia
+Skill.security|Seguridad
+Skill.sneak|Sigilo
+Skill.subterfuge|Subterfugio
+Skill.survival|Supervivencia
+Skill.vehicles|Vehículos
+Skill.basic|Básica
+Skill.specialist|Especialista
+Skill.defense|Defensa
+SkillHint.agility|Saltar, trepar, esprintar.
+SkillHint.alertness|Percibir las cosas antes de que ocurran. Es la tirada de iniciativa.
+SkillHint.search|Buscar pistas, objetos ocultos o gente escondida.
+SkillHint.science|Física, química, biología, matemáticas y demás ciencias.
+SkillHint.ranged|Fusiles, pistolas, ballestas, arcos y armas arrojadizas. No sirve para defenderse.
+SkillHint.contacts|Conocer a la gente, ponerse en contacto, conseguir favores.
+SkillHint.credit|Compras, préstamos, sobornos, tener dinero en efectivo.
+SkillHint.electronics|Examinar, reparar y construir aparatos electrónicos.
+SkillHint.charm|Encantar, seducir, causar buena impresión.
+SkillHint.entertainment|Cantar, tocar instrumentos, contar historias, actuar.
+SkillHint.status|Impresionar o intimidar, conseguir favores, alta sociedad.
+SkillHint.strength|Empujar, levantar, lanzar.
+SkillHint.willpower|Resistir la tentación, el control mental y el dolor; no rendirse.
+SkillHint.humanities|Arte, historia, lingüística, antropología.
+SkillHint.languages|Hacerse entender en un idioma que no dominas.
+SkillHint.engineering|Examinar, reparar y construir máquinas.
+SkillHint.investigation|Reunir y examinar pruebas y sacar conclusiones.
+SkillHint.machinery|Manejar maquinaria que no sea un arma ni un vehículo.
+SkillHint.medicine|Conocimientos médicos; tratar heridas, enfermedades e intoxicaciones.
+SkillHint.prestidigitation|Trucos de magia, forzar cerraduras, carterismo.
+SkillHint.redTape|Burocracia, derecho, rastreo de documentos.
+SkillHint.melee|Boxeo, lucha y armas cuerpo a cuerpo. Es la tirada de defensa.
+SkillHint.endurance|Aguantar el esfuerzo físico prolongado.
+SkillHint.security|Entender y burlar alarmas, cámaras, cerraduras y patrullas.
+SkillHint.sneak|Esconderse y moverse en silencio.
+SkillHint.subterfuge|Engaños, faroles, disfraces y trampas.
+SkillHint.survival|Refugio, campamento, comida y orientación en la naturaleza.
+SkillHint.vehicles|Conducir en carreras y persecuciones, y mantener vehículos.
+SkillType.background|De trasfondo
+SkillType.social|Sociales
+SkillType.investigation|De investigación
+SkillType.action|De acción
+SkillType.combat|De combate
+Pin|Fijar
+PinTip|Las habilidades fijadas aparecen como botones en «¡Acción!».
+XpMark|Marca de experiencia en
+XpMarkTip|Marca de experiencia: se pone al usar la habilidad de forma significativa, una por sesión.
+Difficulty|Dificultad
+Dif.veryEasy|Muy fácil
+Dif.easy|Fácil
+Dif.challenging|Desafiante
+Dif.hard|Difícil
+Dif.veryHard|Muy difícil
+Circumstances|Circunstancias
+TalentMod|Talento u otra habilidad
+KitMod|Kit de equipo
+NoKit|Ninguno
+AutoMods|Se aplican solos
+MarkXpAsk|Uso significativo: poner la marca de experiencia
+ModHint|Los puntos se miran en las unidades del dado: con +2, un 1 o un 2 aciertan siempre; con −2, fallan siempre. Solo cuenta un modificador de cada tipo.
+ModHintPercent|Regla opcional: cada punto suma o resta un 5 % al valor de la habilidad.
+RollOf|Tirada de {n}
+RollResult|Resultado de la tirada
+RollSkill|Tirar {n}
+Success|Éxito
+Failure|Fallo
+ByUnits|por las unidades ({m})
+OnPurpose|a propósito
+WasRoll|antes, {n}
+Modifier|Modificador
+PercentStyle|5 % por punto
+Marked|Marca de experiencia puesta
+GoodKarma|¡Buen Karma! Algo bueno pasa.
+BadKarma|Mal Karma: algo se complica.
+KarmaPoint|Karma: +1 Punto de Historia.
+KarmaPointFull|Karma: ya tienes el máximo de Puntos de Historia.
+KarmaGoodNext|Mi siguiente tirada, +2
+KarmaBadNext|Mi siguiente tirada, −2
+KarmaNextGood|Buen Karma anterior
+KarmaNextBad|Mal Karma anterior
+KarmaTip|Sugerencia del manual para el Karma. La mesa decide qué pasa.
+BadKarmaNext|Mal Karma: la siguiente tirada tiene −2.
+OnomGood|¡TACHÁN!
+OnomBad|¡GLUPS!
+FlipPH|Dar la vuelta → {r} ({c} PH)
+FlipTalent|{n}: dar la vuelta → {r} (1 PH)
+FlipTalentTip|Solo si la situación es la que describe el talento.
+FlipMortal|En peligro de muerte: dar la vuelta → {r}
+FlipNPC|Dar la vuelta → {r} (quedan {n})
+Jinx|Gafe: dar la vuelta → {r}
+FlippedPH|Da la vuelta a la tirada por {c} Puntos de Historia.
+FlippedTalent|Da la vuelta a la tirada con {n} (1 PH).
+FlippedMortal|En peligro de muerte: da la vuelta al ataque.
+FlippedNPC|El Director da la vuelta a la tirada.
+FlippedJinx|Gafe: el Director da la vuelta a la tirada y el personaje gana {n} Puntos de Historia.
+RerollTalent|{n}: repetir (2 PH)
+Rerolled|Repite la tirada con {n} (2 PH).
+FailOnPurpose|Fallar para meterme en problemas (+{n} PH)
+FailOnPurposeTip|Cuenta al Director qué sale mal. Si le convence, los puntos son tuyos.
+FailedOnPurpose|Cambia el éxito por un fallo: +{n} Puntos de Historia.
+Oppose|Tirada enfrentada
+OpposeTip|Tira contra esta con tu personaje: gana quien acierta y saca más.
+OpposeSelf|No puedes enfrentarte a tu propia tirada.
+OpposedVs|Contra {a}: {n}, {r}
+OpposedTie|Empate: nadie gana.
+OpposedWin|Gana {n}.
+FlipAttack|Tiradas de ataque
+FlipDefense|Tiradas de defensa
+FlipAny|Cualquier tirada
+Initiative|Iniciativa
+InitiativeTip|Tirada de Alerta: con éxito, decenas más unidades; con fallo, las unidades.
+InitiativeIs|Iniciativa
+InitiativeRolls|Tira
+LongReachIni|incluye +2 por Largo alcance
+CatchBreath|Recuperar el aliento
+CatchBreathTip|Acción principal: tirada de recuperación de 2dR.
+TakeCover|A cubierto
+CoverTip|Acción principal: te pones a cubierto y puedes defenderte con Agilidad de los disparos desde otra zona. No puedes moverte hasta dejar la cobertura.
+Survey|Examinar
+SurveyTip|Acción principal: vuelves a tirar la iniciativa.
+YourTurn|Tu turno
+Turn.move|Movimiento
+Turn.free|Gratis
+Turn.main|Principal
+Turn.extra|Extra
+TurnBurning|En llamas: recibes 1dX de daño.
+TurnSurprised|Sorprendido: solo puedes hacer una acción gratis.
+TurnTerrified|Aterrorizado: si estás en la zona de lo que te aterra, tira Fuerza de voluntad o sal de ella.
+TurnParalyzed|Paralizado: no puedes actuar. Al final del turno, tira Resistencia.
+TurnStunned|Aturdido: puedes usar la acción principal para tirar Fuerza de voluntad y quitártelo.
+TurnPinned|Inmovilizado: para soltarte, acción principal con Fuerza, Agilidad o Pelea.
+Declare|¿Algo que declarar?
+Attacks|Ataques
+AttackWith|Atacar con {n}
+NoAttacks|Sin ataques.
+NewAttack|Ataque nuevo
+Unarmed|Sin armas
+Damage|Daño
+DamageTip|Dados de daño: cada 4, 5 o 6 quita un punto de Vitalidad y cada 6 tira otro dado.
+DamageDice|Dados de daño
+Reload|Recargar
+Reloaded|{n}: recargada.
+Empty|{n} está vacía: recarga antes de atacar.
+EmptyShort|Vacía
+Jammed|{n} está atascada o rota: hay que arreglarla en otra escena.
+JammedShort|Atascada
+Protection|Protección
+ProtectionN|Protección {n}dR
+ProtectionDice|Dados de protección
+ProtectionLabel|Qué protege
+Option.basic|Ataque básico
+Option.zas|¡ZAS!
+Option.pam|¡PAM!
+Option.ratatata|¡RATATATA!
+OptionTip.basic|Varios golpes o una ráfaga corta, sin complicaciones.
+OptionTip.zas|Agarrar o lanzar: si aciertas, eliges dos entre 1dX de daño, Inmovilizado y Tumbado.
+OptionTip.pam|Disparo preciso: +2 puntos y +1dX de daño; tu iniciativa baja 2. No cuenta la Recarga.
+OptionTip.ratatata|Vaciar el arma: contra todos los de una zona, o contra uno con +2dX. El arma queda vacía.
+WholeZone|¡Ratatata! contra toda la zona (sin los +2dX)
+Obstructed|Zonas que estorban la línea de visión
+BeyondShort|Una zona más allá del corto alcance
+TargetProneFar|El blanco está Tumbado y disparo desde otra zona
+PackMates|Otros de la manada contra el mismo blanco
+Targets|Blancos: {n}
+NoTargets|Sin blanco marcado: marca una ficha para que pueda defenderse y recibir el daño.
+EmptiedNote|El arma queda vacía.
+SingleNote|Disparo único: hay que recargar.
+ReloadNote|Recarga: el arma queda vacía tras este ataque.
+JamNote|Mal Karma con el arma vacía: se atasca y hay que arreglarla en otra escena.
+BrokenNote|Frágil: el arma se rompe.
+ThrownNote|Arrojadiza: ya no la tienes en la mano.
+PamNote|Disparo preciso: tu iniciativa baja 2.
+Hit|¡Impacto!
+Miss|Falla
+Defended|Se defiende ({n})
+AwaitDefense|¿Se defiende?
+Defend|Defenderse
+Defense|Defensa
+DefendAs|Defender a {n}
+NoDefense|{n} no se defiende
+NoDefenseTip|Sin valor de Defensa: su defensa es que el ataque falle.
+NoDefenseValue|{n} no tiene valor de Defensa y no puede defenderse.
+DefendHint|Para defenderte tienes que acertar e igualar o superar un {n}.
+DefMeleeHelp|Ataque cuerpo a cuerpo: te defiendes con Pelea.
+DefRangedHelp|Ataque a distancia: con Pelea si el atacante está en tu zona; con Agilidad si dispara desde otra zona y estás a cubierto. Si no, no hay defensa.
+DefMeleeTip|Contra ataques cuerpo a cuerpo y a distancia desde tu misma zona.
+DefAgilityTip|Contra ataques a distancia desde otra zona, si estás a cubierto.
+DefUnarmed|Me defiendo sin armas
+CannotDefend|En ese estado no puede defenderse.
+CannotDefendDrunk|Intoxicado: no puedes hacer acciones de defensa.
+RollDamage|Tirar el daño
+DamageTo|Daño a {n}
+DamageN|Daño {n}dX
+DamageOn|a {n}
+DamagePoints|puntos de daño
+ExtraDice|Dados de más o de menos
+IronFists|Puños de hierro
+LeftHook|Gancho de izquierda: +2dX (1 PH)
+LeftHookPart|Gancho de izquierda
+RerollDamageKarma|Buen Karma: tirar el daño otra vez
+KarmaKO|Buen Karma: {n}, Fuera de combate
+KarmaRecover|Buen Karma: recuperación de {n}dR
+KarmaProne|Mal Karma en la defensa: queda Tumbado.
+ZasChoose|¡Zas! a {n}: elegir
+ZasHelp|Elige dos.
+ZasDamage|1dX de daño
+Absorb|Absorber ({n}dR)
+Absorbed|absorbe {n}dR
+LoseVitality|Perder {n} de Vitalidad
+TakeInstead|{e}, en lugar de perder Vitalidad
+TakeState|Adquirir {e}
+NoLoss|Sin daño
+Undo|Deshacer
+AppliedNone|No pierde Vitalidad.
+AppliedLoss|Pierde {n} de Vitalidad y se queda en {v}.
+AppliedOut|¡Fuera de combate!
+AppliedDead|Estaba En peligro de muerte: muere.
+AppliedState|Adquiere {e} en lugar de perder Vitalidad.
+Recover|Recuperación
+Recovered|Recupera {n}: Vitalidad {v} de {m}.
+OnomHit0|¡FIU!
+OnomHit1|¡PAF!
+OnomHit2|¡ZAS!
+OnomHit3|¡KA-POW!
+OnomGun|¡BANG!
+OnomPunch|¡PAF!
+OnomBoom|¡BUUUM!
+States|Estados
+State.exhausted|Agotado
+State.frightened|Asustado
+State.terrified|Aterrorizado
+State.stunned|Aturdido
+State.blinded|Cegado
+State.burning|En llamas
+State.mortal|En peligro de muerte
+State.out|Fuera de combate
+State.wounded|Herido
+State.pinned|Inmovilizado
+State.intoxicated|Intoxicado
+State.paralyzed|Paralizado
+State.prone|Tumbado
+State.encumbered|Sobrecargado
+State.deaf|Sordo
+State.surprised|Sorprendido
+State.cover|A cubierto
+State.dead|Muerto
+StateTip.exhausted|Acumulable. Cada nivel reduce a la mitad la Vitalidad máxima. Se quita uno tras comer, beber y dormir bien.
+StateTip.frightened|No puedes entrar en la zona de lo que te asusta; ataques a −2. Se quita con Fuerza de voluntad como acción principal.
+StateTip.terrified|Todo a −2, y a −5 los ataques contra lo que te aterra. Con Fuerza de voluntad como acción principal pasa a Asustado.
+StateTip.stunned|Ataques a −5 y el resto a −2. Se quita con Fuerza de voluntad como acción principal, o al empezar la escena siguiente.
+StateTip.blinded|Fallas lo que dependa de ver. Buscar, Investigación, ataques y defensas a −5.
+StateTip.burning|1dX de daño al empezar tu turno. Se apaga con Agilidad como acción principal.
+StateTip.mortal|En lugar de perder Vitalidad. Das la vuelta gratis a tus ataques el resto de la pelea; si te quedas sin Vitalidad, mueres.
+StateTip.out|Sin Vitalidad: ya no estás en la pelea. Se quita en la escena siguiente con Medicina de otro, o en la de después.
+StateTip.wounded|En lugar de perder Vitalidad, una sola vez. Acabada la pelea, todas las tiradas a −2 hasta curarla.
+StateTip.pinned|Sin Movimiento ni Esprintar. Te sueltas con Fuerza, Agilidad o Pelea como acción principal.
+StateTip.intoxicated|Acumulable hasta tres. Cada nivel, todo a −2; no puedes defenderte; ganas 1d6 de Protección. Con el cuarto caes inconsciente.
+StateTip.paralyzed|No puedes actuar. Al final del turno, Resistencia para recuperar un tipo de acción.
+StateTip.prone|Sin Movimiento normal; defensas a −2 en tu zona; los disparos desde otra zona tienen −2. Te levantas al final del turno como acción extra.
+StateTip.encumbered|Movimiento y ataques a −2. Se quita soltando lo que cargas.
+StateTip.deaf|Fallas lo que dependa de oír. Las tiradas sociales y de Sigilo pueden tener −2 o −5.
+StateTip.surprised|Solo una acción gratis en tu turno. Se quita al final del turno.
+StateTip.cover|Puedes defenderte con Agilidad de los disparos desde otra zona. No puedes moverte hasta dejarla.
+StateTip.dead|Solo pasa En peligro de muerte, por un sacrificio o por abusar de la paciencia del Director.
+CannotState|No puede adquirir «{e}»: ya lo tiene o su nivel no lo permite.
+DrunkCollapse|Cuarto nivel de Intoxicado: cae inconsciente, como Fuera de combate.
+WoundTreated|Herida tratada
+WoundTreatedTip|Con Medicina de otro personaje, la herida no cuenta durante una escena.
+FightOver|Fin de la pelea
+FightOverAsk|Todos recuperan su Vitalidad, se acaba En peligro de muerte y se cierra el combate. ¿Seguimos?
+FightOverText|Todos recuperan la Vitalidad máxima y nadie sigue En peligro de muerte.
+FightOverOut|Siguen Fuera de combate: {n}. Otro personaje puede despertarlos con una tirada de Medicina; si falla, esperan una escena.
+NewScene|Escena nueva
+NewSceneText|Se acaban Fuera de combate, Aturdido y Sorprendido. Las heridas tratadas vuelven a contar.
+Hazards|Otros peligros
+HazardHint|Caídas, ahogamiento y fuego se resuelven con una tirada de cada personaje; la explosión tira el daño contra las fichas que marques.
+Hazard.fall|Caída
+Hazard.drown|Ahogamiento
+Hazard.fire|Fuego
+Hazard.poison|Veneno
+Hazard.explosion|Explosión
+HazardText.fall|Caída de {m} metros: tirada de Agilidad, con −1 punto por cada metro más allá del primero. Si falla, Herido; si ya lo estaba, Fuera de combate.
+HazardText.drown|Sin poder respirar: tirada de Resistencia al empezar el turno. Si falla, 1dX de daño.
+HazardText.fire|Zona En llamas: 1dX de daño al empezar el turno y tirada de Agilidad. Si falla, queda En llamas.
+HazardText.poison|{v}: tirada enfrentada de Resistencia contra la potencia del veneno. {e}
+FallMetres|Metros de caída
+FallOk|Cae bien.
+FallFail|Mala caída: {e}.
+DrownOk|Aguanta la respiración.
+DrownFail|Se ahoga: 1dX de daño.
+DrownSurprised|Le pilla por sorpresa (−2)
+DrownPrepared|Ha podido prepararse (+2)
+FireAlways|El fuego hace 1dX de daño.
+FireFail|Además, queda En llamas.
+FireClothes|Ropa gruesa o húmeda (+2)
+ExplosionDice|Dados de la explosión
+ExplosionText|Explosión de {n}dX en su zona.
+ExplosionZone|A {i} zona(s) de distancia: {n}dX.
+ExplosionBtn|Daño {n}dX a los marcados
+ExplosionBtnZone|A {i} de distancia: {n}dX a los marcados
+TargetFirst|Marca antes las fichas afectadas.
+PoisonKind|Veneno
+Poison.sleepGas|Gas somnífero
+Poison.paralyzing|Veneno paralizante
+Poison.deadly|Veneno mortal
+Poison.hallucinogen|Veneno alucinógeno
+PoisonEffect.sleepGas|Inicial: Aturdido 1d6 turnos. Prolongado: dormido 1d6 horas.
+PoisonEffect.paralyzing|Inicial: Aturdido 1d6 turnos. Prolongado: Paralizado 1d6 horas.
+PoisonEffect.deadly|Inicial: 1d6 de daño. Prolongado: 1dX al final de cada turno durante 1d6 turnos.
+PoisonEffect.hallucinogen|Inicial: Aturdido 1d6 turnos. Prolongado: Aturdido e Intoxicado 1d6 horas.
+PoisonRoll|El veneno saca {n} con potencia {p}: {r}.
+PoisonNone|El veneno falla: no hay efecto.
+PoisonInitial|Ganas el enfrentamiento: solo el efecto inicial.
+PoisonLong|Aciertas pero pierdes: efecto inicial y prolongado.
+PoisonDouble|Fallas: efecto inicial, y el prolongado dura el doble.
+Challenge|Desafío
+ChallengeName|Qué se intenta
+ChallengeHint|De tres a cinco habilidades, cada una con su dificultad. Repartid las tiradas entre los personajes de la escena.
+ChallengeMin|Un Desafío necesita al menos tres habilidades.
+Result.great|Resultado magnífico
+Result.good|Buen resultado
+Result.limited|Éxito limitado
+Result.bad|Mal resultado
+Result.abysmal|Resultado pésimo
+ResultText.great|Lo que queríais, y aún mejor.
+ResultText.good|Lo que queríais.
+ResultText.limited|Lo que queríais, con un pero: un defecto o una elección difícil.
+ResultText.bad|No sale, aunque os lleváis un premio de consolación.
+ResultText.abysmal|Todo lo que podía salir mal, sale mal.
+Duel|Duelo
+DuelName|Qué está en juego
+DuelSideA|Quien empieza
+DuelSideB|Su rival
+DuelTarget|Victorias para ganar
+DuelHint|Persecuciones, juegos de azar, deportes: por turnos, cada bando pide una tirada enfrentada con la habilidad que justifique.
+DuelFirstTo|a {n} victorias
+DuelCall|{n} pide tirada
+DuelAnswer|{n} responde
+DuelAnswerHint|Hay que acertar y superar un {r}. Podéis acordar otra habilidad si la misma no tiene sentido.
+DuelRepeatHint|Repetir una habilidad que ya pediste te da −2 por cada vez anterior.
+DuelRepeat|Habilidad repetida ({n})
+DuelPending|{n} pide {k} y saca {r}.
+DuelRound|gana {n}
+DuelTie|nadie gana
+DuelWon|¡{n} gana el duelo!
+AskRoll|Pedir una tirada
+AskRollTitle|Tirada de {n}
+AskRollMod|Modificador: {n}
+AskWhy|Para qué
+AskedMod|Dificultad pedida
+Talents|Talentos
+NoTalents|Sin talentos todavía. Arrástralos desde el compendio.
+Level|Nivel
+LevelN|Nivel {n}
+TalentCost|Marcas para aprenderlo
+TalentNote|Detalle
+TalentNoteHint|Deporte, forma de arte, rango, título, campo…
+Learned|Aprendido
+Learning|Aprendiendo
+LearningMarks|Marcas de desarrollo
+ToggleLearned|Aprendido o en desarrollo
+ReqMissing|Faltan requisitos: {r}
+LearnWith|Se aprende con
+FlipsFor|Da la vuelta por 1 PH a
+RerollsFor|Repite por 2 PH
+Complications|Complicaciones
+NoComplications|Sin complicaciones. Arrástralas desde el compendio.
+ComplicateTip|Actívala cuando tenga consecuencias: los puntos se ganan y lo cuenta en el chat.
+ComplicationNote|Detalle
+ComplicationNoteHint|Origen de la fobia, objeto del prejuicio…
+ComplicationOptions|Formas de ganar Puntos de Historia
+AddOption|Añadir
+Kit|Kit
+KitsHint|Cinco kits activos; el resto espera en casa.
+KitCost|Coste en Puntos de Historia
+KitCostTip|Lo que cuesta conseguirlo en una escena de planificación si no es tuyo.
+KitBonus|Bonificación en puntos
+KitActive|En uno de los cinco huecos
+KitWeapons|Armas del kit
+KitStored|«{n}» se guarda en casa: los cinco huecos están ocupados.
+Contents|Contenido
+Category|Clase
+Cat.gear|Objetos
+Cat.vehicle|Vehículo
+Cat.aircraft|Aeronave
+Cat.weapon|Arma
+Cat.tool|Herramientas
+Cat.clothes|Ropa
+Cat.outdoor|Aire libre
+Cat.media|Arte y medios
+Cat.animal|Animal
+Cat.weird|Tecnología extraña
+Cat.protection|Protección
+Signature|Marca personal
+SignatureNote|Qué lo hace tuyo
+SignatureNoteHint|Marca, color, nombre…
+ToggleSignature|Marca personal
+StoreKit|Dejarlo en casa
+TakeKit|Llevarlo
+StoredKits|En casa
+EmptySlot|Hueco {n}
+TooManyKits|Llevas más de cinco kits activos.
+NewKit|Kit nuevo
+NewWeapon|Arma suelta
+WeirdTech|Tecnología extraña
+AddWeapon|Añadir arma
+Equipped|A mano
+AttackValue|Porcentaje de ataque
+AttackUses|Veces por turno
+ReloadRange|Recarga (unidades)
+ShortRange|Corto alcance (zonas)
+IncendiaryRange|Incendiaria (1d6)
+ChargeRange|Carga (1d6)
+WeaponNote|Nota
+Tag.loud|Ruidosa
+Tag.silent|Silenciosa
+Tag.single|Disparo único
+Tag.thrown|Arrojadiza
+Tag.precise|Precisa
+Tag.slashing|Cortante
+Tag.severing|Cercenadora
+Tag.fragile|Frágil
+Tag.unwieldy|Aparatosa
+Tag.hardHandling|Manejo difícil
+Tag.handsFree|Manos libres
+Tag.nonLethal|No letal
+Tag.concealable|Ocultable
+Tag.paralyzing|Paralizante
+Tag.grabbing|Apresadora
+Tag.sweeping|Barredora
+Tag.longReach|Largo alcance
+Tag.quickReload|Recarga rápida
+Tag.counter|Contraataque
+Tag.immobilizing|Inmovilizador
+Tag.push|Empuje
+Tag.terror|Terror
+Tag.choking|Asfixiante
+Tag.huge|Enorme
+TagReload|Recarga ({x})
+TagShort|Corto alcance
+TagShortN|Corto alcance ({n})
+TagIncendiary|Incendiaria ({x})
+TagCharge|Carga ({x})
+Languages|Idiomas
+Language|Idioma
+LanguageMark|Marca de aprendizaje
+LearnLanguage|Aprender otro idioma
+ToggleKnown|Dominado o aprendiendo
+ExtraLanguages|Idiomas adicionales
+Lang.french|Francés
+Lang.english|Inglés
+Hooks|Ganchos de trama
+NoHooks|Sin Ganchos de trama.
+Hook.friends|Amigos en las alturas
+Hook.octopus|Archienemigo: Octopus
+Hook.case|Buscando un caso
+Hook.adventure|Buscando una aventura
+Hook.past|Buscando en el pasado
+Hook.exile|Exilio
+Hook.foreigner|Extranjero
+Hook.media|Querido por los medios
+Hook.protector|Protector
+Hook.secret|Servicio secreto
+Hook.owe|Te debo una
+HookText.friends|Tus amigos bien situados te abren puertas, y a veces te traen sus problemas.
+HookText.octopus|Hace tiempo que estás en el radar de Octopus.
+HookText.case|Resuelves los problemas de otros, informas sobre ellos o eres un entrometido.
+HookText.adventure|La vida corriente no es para ti: buscas lo desconocido.
+HookText.past|Te interesa el pasado y, a veces, el pasado se interesa por ti.
+HookText.exile|Dejaste tu tierra, pero mantienes vínculos y sus servicios de seguridad te buscan.
+HookText.foreigner|Vienes de una cultura distinta y todo aquí te resulta emocionante.
+HookText.media|Vives en el candelero, entre revistas y reporteros.
+HookText.protector|No puedes evitar ayudar a quien nadie más ayuda.
+HookText.secret|Eres agente de un servicio secreto, y a veces hay encargos.
+HookText.owe|Debes un gran favor, y algún día te lo reclamarán.
+Bio.occupation|Ocupación
+Bio.nationality|Nacionalidad
+Bio.birthplace|Lugar de nacimiento
+Bio.birthdate|Fecha de nacimiento
+Bio.residence|Domicilio
+Bio.height|Altura
+Bio.weight|Peso
+Bio.eyes|Ojos
+Bio.hair|Pelo
+Bio.title|Título o rango
+Bio.look|Rasgos distintivos
+Bio.personality|Personalidad
+Bio.met|Cómo os conocisteis
+AfterAdventure|Tras la aventura
+AfterDo|Usar las marcas
+AfterHint|Cada marca vale una tirada de experiencia (mejoras si el d% iguala o supera tu valor), una marca en un idioma o una en un talento asociado.
+AfterNothing|No había marcas que usar.
+NoMarks|Ninguna habilidad tiene marca de experiencia.
+XpMarks|Marcas de experiencia
+XpRoll|Tirada de experiencia
+XpLanguage|Idioma: {n} ({m}/{c})
+XpTalent|Talento: {n} ({m}/{c})
+XpUp|{k}: saca {d} contra {v} y sube {s}, hasta {n} %.
+XpSame|{k}: saca {d} contra {v} y no mejora.
+XpLangMark|{n}: {m} de {c} marcas.
+XpLangDone|¡Ya dominas {n}!
+XpTalentMark|{n}: {m} de {c} marcas.
+XpTalentDone|¡Talento desarrollado: {n}!
+XpTalentReq|{n}: no cumples los requisitos ({r}).
+XpSummary|Marcas de experiencia: {m}. Marcas de mejora gratuitas: {f}.
+FreeMarks|Marcas de mejora gratuitas: {n}
+FreeMarksField|Marcas gratuitas pendientes
+FreeHint|Una sola marca gratuita por habilidad, talento o idioma.
+FreeRepeat|No puedes gastar dos marcas gratuitas en lo mismo.
+FreeMarksTitle|Marcas de mejora gratuitas
+FreeMarksHint|Lo que ha pasado en la sesión (página 127).
+FreeWho|Personajes presentes
+Free.present|Estar presente
+Free.npcs|Interactuar de verdad con los personajes del Director
+Free.players|Interactuar de verdad entre los jugadores
+Free.hooks|Los personajes del Gancho de trama arrastraron a los demás, o los demás los hicieron protagonistas
+Free.bloodless|Fin de aventura sin sangre innecesaria y con los villanos entre rejas
+FreeAward|{n} marcas de mejora gratuitas
+FreeAwardText|Se usan en «Tras la aventura», en el Pasaporte.
+Downtime|Tiempo de inactividad
+DowntimeHint|Una actividad por periodo: una semana da uno; un mes, dos; medio año, tres; un año o más, cuatro.
+DowntimeNote|Detalles para el Director
+Down.crafting|Creación
+Down.healing|Curarse y recuperarse
+Down.shopping|De tiendas
+Down.socializing|Socializar
+Down.training|Entrenamiento
+Down.travelling|Viajar
+DownText.crafting|Una tirada para tu proyecto de creación.
+DownText.healing|Eliminas el estado Herido.
+DownText.shopping|Consigues un kit de equipo más, si el Director lo aprueba.
+DownText.socializing|Inventas un personaje con el que tienes relación. Empiezas con 2 Puntos de Historia extra.
+DownText.training|Una tirada de mejora, una marca de idioma o una de talento más.
+DownText.travelling|Inventas un lugar donde eres bienvenido. Empiezas con 2 Puntos de Historia extra.
+DownHealed|Ya no está Herido.
+DownNotWounded|No estaba Herido.
+DownBonus|+2 Puntos de Historia al empezar la próxima sesión.
+DownTraining|Una marca de mejora más para usar en «Tras la aventura».
+NewSession|Sesión nueva
+NewSessionAsk|Todos empiezan con 4 Puntos de Historia, más los que ganaran socializando o viajando.
+NewSessionKeep|La anterior acabó en suspense: cada uno conserva los que tenía
+NewSessionText|Puntos de Historia al empezar:
+TierLabel|Nivel
+Tier.boss|Jefe
+Tier.lieutenant|Teniente
+Tier.underling|Subalterno
+Tier.mook|Esbirro
+FearLabel|Da miedo
+Fear.frightened|Espantoso (Asustado)
+Fear.terrified|Aterrador (Aterrorizado)
+Flips|Dar la vuelta
+FlipsMax|Dar la vuelta (veces)
+MultiAttack|Ataques múltiples
+MultiAttackN|Ataques múltiples ({n})
+Leader|Líder
+LeaderN|Líder ({n})
+Huge|Enorme (modificador)
+HugeN|Enorme ({n}): hay que inmovilizarlo con un Desafío de cinco habilidades antes de atacarlo
+Beast|Bestia
+CanTake|Puede adquirir: {e}
+OutAtZero|Fuera de combate al quedarse sin Vitalidad
+AddSkill|Añadir habilidad
+Create.Title|Crear personaje
+Create.TitleOf|Crear personaje: {n}
+Create.Banner|Este Pasaporte está en blanco. La creación guiada recorre los diez pasos del manual y lleva las cuentas.
+Create.Start|Crear personaje
+Create.Again|Rehacer con la creación guiada
+Create.Step1|Elige una plantilla
+Create.Step1Hint|Fija las once habilidades y propone talentos, complicaciones, equipo y ganchos.
+Create.Step2|Habilidades
+Create.Step2Hint|Una a 75, cuatro a 65 y seis a 45; el resto a 15. Para personalizar, mueve puntos de 10 en 10, sin pasar de 85.
+Create.Step3|Dos talentos
+Create.Step3Hint|De nivel 0 o 1 sin mirar requisitos. Un tercero solo con una segunda complicación.
+Create.Step3b|Una complicación
+Create.Step4|Vitalidad máxima
+Create.Step5|Idiomas
+Create.Step5Hint|Todos hablan francés e inglés, y su lengua materna.
+Create.Step6|Cinco kits de equipo
+Create.Step6Hint|Tres de la plantilla y dos a tu elección. La estrella señala tu Marca personal.
+Create.Step7|Ganchos de trama
+Create.Step7Hint|Uno o, mejor, dos, que no tenga ningún otro personaje.
+Create.Step9|Apariencia y datos
+Create.Step10|Cómo os conocisteis
+Create.NoTemplate|Sin plantilla
+Create.NoTemplateText|Reparte tú los valores, y elige talentos, complicación y equipo de todas las listas.
+Create.SkillsOk|El reparto de habilidades cuadra.
+Create.SkillsOff|Puntos por repartir: {n}
+Create.OtherTalent|Otro talento, de fuera de la plantilla
+Create.ThirdTalent|Tercer talento
+Create.OtherComplication|Otra complicación
+Create.VitalityHint|Por tus habilidades te corresponde {f}.
+Create.VitalityTemplate|La plantilla impresa dice {n}.
+Create.VitalityUse|Usar {n}
+Create.Native|Lengua materna, si no es francés ni inglés
+Create.ExtraLanguage|Idioma adicional
+Create.SecondNative|Segunda lengua materna
+Create.KitMissing|El manual no da este kit: {n}
+Create.FreeKits|Cambiar los kits de la plantilla por cualquier otro
+Create.Suggested|sugerido
+Create.TakenBy|ya lo tiene {n}
+Create.RollLook|Tres ideas de diseño
+Create.RollTrait|Un rasgo
+Create.RollPlace|Un lugar
+Create.FixSkills|El reparto de habilidades no cuadra ({n} puntos).
+Create.FixMax|Ninguna habilidad empieza por encima de {n}.
+Create.FixTalents|Elige dos talentos (llevas {n}).
+Create.FixTalents3|El tercer talento pide una segunda complicación (llevas {n} talentos).
+Create.FixComplication|Elige una complicación, o dos si quieres un tercer talento.
+Create.FixLevel2|{n} es de nivel 2 y requiere {r}.
+Create.FixKits|Solo caben cinco kits.
+Create.FixHooks|Elige uno o dos Ganchos de trama.
+Create.GMCanSkip|Como Director puedes terminar aunque falte algo.
+Create.AllGood|Todo en orden.
+Create.Finish|Sellar el Pasaporte
+Create.Done|{n}: Pasaporte sellado.
+Panel.Title|Mesa del Director
+Panel.Group|El grupo
+Panel.Clues|Hoja de pistas
+Panel.Tools|Herramientas
+Panel.Empty|Aún no hay personajes de jugadores.
+Panel.Best|Lo mejor
+Panel.Marks|{m} marcas de experiencia · {f} gratuitas · {k} kits activos
+Panel.HooksTaken|Ganchos de trama del grupo
+Panel.Free|libre
+Panel.Story|Historia
+Panel.CluesHint|Apunta qué pista llega por cada habilidad, talento, gancho o complicación de cada personaje.
+Panel.ClearClues|Vaciar la hoja
+Panel.ClearCluesAsk|Se borran todas las pistas apuntadas.
+Panel.Session|Sesión
+Panel.Rolls|Tiradas y peligros
+Panel.Improvise|Improvisar un personaje
+Panel.Threats|Expedientes sobre las amenazas
+Panel.Tables|Tablas
+Panel.Screen|Pantalla del Director
+Panel.Gen.esbirro-generico|Esbirro
+Panel.Gen.subalterno-generico|Subalterno
+Panel.Gen.teniente-generico|Teniente
+Panel.Gen.jefe-generico|Jefe
+Panel.Gen.especialista-subgenerico|Especialista
+Table.diseno|Ideas de diseño
+Table.localizaciones|Localizaciones de encuentros
+Table.rasgos|Rasgos de personalidad
+TemplateHint|Arrastra la plantilla a un Pasaporte para abrir la creación guiada.
+Set.automate|Automatizar
+Set.automateHint|Karma, estados por Karma en combate, avisos de turno y derrota al quedarse sin Vitalidad se aplican solos. Apagado, el sistema solo tira y calcula.
+Set.markXp|Marcar la experiencia al tirar
+Set.markXpHint|La primera tirada con cada habilidad pone su marca de experiencia. El Director puede quitarla si el uso no hizo avanzar la trama.
+Set.modStyle|Modificadores
+Set.modStyleHint|La regla normal mira los puntos en las unidades del dado. La opcional (página 81) suma o resta un 5 % por punto.
+Set.modStyle_points|Puntos en las unidades (regla normal)
+Set.modStyle_percent|Valor de acción: 5 % por punto (opcional)
+Set.xpStyle|Experiencia
+Set.xpStyleHint|Con marcas, cada mejora sube 1d6. La regla alternativa por puntos (página 131) reduce la subida en los valores altos.
+Set.xpStyle_marks|Marcas de experiencia (regla normal)
+Set.xpStyle_points|Basada en puntos (alternativa)

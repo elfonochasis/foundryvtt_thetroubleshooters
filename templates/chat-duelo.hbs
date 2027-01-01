@@ -1,0 +1,8 @@
+<div class="tts-tarjeta tts-duelo">
+  <header><div><strong class="tts-quien">{{localize "TTS.Duel"}} · {{localize "TTS.DuelFirstTo" n=meta}}</strong><h3>{{titulo}}</h3></div></header>
+  <div class="tts-marcador">{{#each lados}}<div class="{{#if turno}}turno{{/if}}{{#if gana}} gana{{/if}}"><strong>{{nombre}}</strong><span>{{#each marcas}}<i class="tts-pip{{#if this}} on{{/if}}"></i>{{/each}}</span><b>{{v}}</b></div>{{/each}}</div>
+  {{#if rondas.length}}<ol class="tts-rondas">{{#each rondas}}<li><b>{{l}}</b> {{na}} {{a}} · {{nb}} {{b}} → <em>{{txt}}</em></li>{{/each}}</ol>{{/if}}
+  {{#if pend}}<p class="tts-nota">{{pend}}</p>{{/if}}
+  {{#if fin}}<p class="tts-fin"><strong>{{fin}}</strong></p>{{/if}}
+  {{> "systems/thetroubleshooters/templates/p-botones.hbs"}}
+</div>

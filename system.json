@@ -1,0 +1,42 @@
+{
+  "id": "thetroubleshooters",
+  "title": "The Troubleshooters",
+  "type": "system",
+  "description": "Sistema no oficial para The Troubleshooters, el juego de rol de acción y aventura de Krister Sundelin (Helmgast; edición española de Shadowlands): Pasaporte de personaje, creación guiada, tiradas con modificadores por unidades, Karma, Puntos de Historia, desafíos, duelos, peleas por zonas, expedientes de amenazas y mesa del Director. En español; hace falta el manual.",
+  "version": "1.0.0",
+  "authors": [{ "name": "elfonochasis", "url": "https://github.com/elfonochasis" }],
+  "compatibility": { "minimum": "13", "verified": "14" },
+  "esmodules": ["thetroubleshooters.mjs"],
+  "styles": ["styles/thetroubleshooters.css"],
+  "languages": [
+    { "lang": "es", "name": "Español", "path": "lang/es.json" },
+    { "lang": "en", "name": "English (textos en español)", "path": "lang/es.json" }
+  ],
+  "documentTypes": {
+    "Actor": { "character": { "htmlFields": ["notes", "biography"] }, "npc": { "htmlFields": ["description", "notes"] } },
+    "Item": { "talent": { "htmlFields": ["description"] }, "complication": { "htmlFields": ["description"] }, "kit": { "htmlFields": ["description"] }, "weapon": { "htmlFields": ["description"] }, "template": { "htmlFields": ["description"] } }
+  },
+  "packs": [
+    { "name": "plantillas", "label": "Plantillas", "path": "packs/plantillas", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "talentos", "label": "Talentos", "path": "packs/talentos", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "complicaciones", "label": "Complicaciones", "path": "packs/complicaciones", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "equipo", "label": "Kits de equipo", "path": "packs/equipo", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "tecnologia", "label": "Tecnología extraña", "path": "packs/tecnologia", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "armas", "label": "Armas", "path": "packs/armas", "type": "Item", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "amenazas", "label": "Expedientes sobre las amenazas", "path": "packs/amenazas", "type": "Actor", "system": "thetroubleshooters", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } },
+    { "name": "tablas", "label": "Tablas", "path": "packs/tablas", "type": "RollTable", "system": "thetroubleshooters", "ownership": { "PLAYER": "OBSERVER", "ASSISTANT": "OWNER" } },
+    { "name": "reglas", "label": "Pantalla del Director", "path": "packs/reglas", "type": "JournalEntry", "system": "thetroubleshooters", "ownership": { "PLAYER": "NONE", "ASSISTANT": "OWNER" } }
+  ],
+  "packFolders": [{ "name": "The Troubleshooters", "sorting": "m", "color": "#19a9e3", "packs": ["plantillas", "talentos", "complicaciones", "equipo", "tecnologia", "armas", "amenazas", "tablas", "reglas"] }],
+  "grid": { "type": 0, "distance": 1, "units": "zona" },
+  "primaryTokenAttribute": "vitality",
+  "secondaryTokenAttribute": "story",
+  "url": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters",
+  "manifest": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters/releases/latest/download/system.json",
+  "download": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters/releases/latest/download/thetroubleshooters.zip",
+  "license": "LICENSE.txt",
+  "bugs": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters/issues",
+  "readme": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters#readme",
+  "changelog": "https://github.com/elfonochasis/foundryvtt_thetroubleshooters/releases",
+  "media": [{ "type": "cover", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_thetroubleshooters/main/docs/capturas/pasaporte.jpg" }, { "type": "screenshot", "url": "https://raw.githubusercontent.com/elfonochasis/foundryvtt_thetroubleshooters/main/docs/capturas/pasaporte.jpg" }]
+}

@@ -1,0 +1,11 @@
+<div class="tts-tarjeta tts-dano-c">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div>{{#if actor}}<strong class="tts-quien">{{actor}}</strong>{{/if}}<h3>{{localize "TTS.Damage"}}{{#if titulo}} · {{titulo}}{{/if}}</h3></div><em class="tts-onom">{{onom}}</em></header>
+  <div class="tts-resultado">
+    <span class="tts-cifra">{{neto}}</span>
+    <div class="tts-veredicto"><strong>{{#if blanco}}{{localize "TTS.DamageOn" n=blanco}}{{else}}{{localize "TTS.DamagePoints"}}{{/if}}</strong><small>{{n}}dX → {{total}}{{#if abs}} − {{abs.total}} ({{localize "TTS.Absorbed" n=abs.n}}){{/if}}</small></div>
+  </div>
+  <p class="tts-dados">{{{dados}}}{{#if abs}} <span class="tts-abs">{{{abs.dados}}}</span>{{/if}}</p>
+  {{#if partes.length}}<p class="tts-mods">{{#each partes}}<span>{{l}} {{v}}dX</span>{{/each}}</p>{{/if}}
+  {{#if aplicado}}<p class="tts-hecho">{{aplicado}}</p>{{/if}}
+  {{> "systems/thetroubleshooters/templates/p-botones.hbs"}}
+</div>

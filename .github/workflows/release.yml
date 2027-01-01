@@ -1,0 +1,60 @@
+name: Release
+
+# Cada commit en main publica una release nueva.
+# Es igual en todos los sistemas y módulos: el id, el título y el tipo se leen del manifiesto.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Descargar el código
+        uses: actions/checkout@v4
+
+      - name: Preparar Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Instalar herramientas
+        run: if [ -f package.json ]; then npm install --no-audit --no-fund; fi
+
+      - name: Comprobar y probar
+        run: |
+          if [ -f tools/trampas.mjs ]; then node tools/trampas.mjs; fi
+          if [ -f package.json ]; then npm run check --if-present && npm test --if-present; fi
+
+      - name: Montar el paquete
+        id: montar
+        env:
+          NUMERO: ${{ github.run_number }}
+          REPO: ${{ github.repository }}
+        run: node tools/montar.mjs
+
+      - name: Publicar la release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.montar.outputs.version }}
+          TITULO: ${{ steps.montar.outputs.titulo }}
+          MANIFIESTO: ${{ steps.montar.outputs.manifiesto }}
+          PAQUETE: ${{ steps.montar.outputs.id }}
+          DONDE: ${{ steps.montar.outputs.donde }}
+        run: |
+          {
+            git log -1 --pretty=format:'%s%n%n%b' | sed '/^Co-Authored-By/d;/^Claude-Session/d'
+            echo
+            echo "**Instalación en Foundry VTT:** Configuración → $DONDE → pega esta URL de manifiesto:"
+            echo "\`https://github.com/${{ github.repository }}/releases/latest/download/$MANIFIESTO\`"
+          } > notas.md
+          gh release create "v$VERSION" "dist/$PAQUETE.zip" "dist/$MANIFIESTO" \
+            --title "$TITULO $VERSION" --notes-file notas.md --target "${{ github.sha }}" --latest

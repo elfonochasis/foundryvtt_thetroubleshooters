@@ -1,0 +1,5 @@
+<div class="tts-tarjeta tts-nota-c {{tono}}">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div>{{#if actor}}<strong class="tts-quien">{{actor}}</strong>{{/if}}<h3>{{titulo}}</h3></div>{{#if onom}}<em class="tts-onom">{{onom}}</em>{{/if}}</header>
+  {{#each lineas}}<div class="tts-linea">{{{this}}}</div>{{/each}}
+  {{> "systems/thetroubleshooters/templates/p-botones.hbs"}}
+</div>

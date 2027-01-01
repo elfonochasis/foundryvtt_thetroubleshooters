@@ -1,0 +1,6 @@
+<div class="tts-tarjeta tts-desafio {{clase}}">
+  <header><div><strong class="tts-quien">{{localize "TTS.Challenge"}}</strong><h3>{{titulo}}</h3></div><span class="tts-cuenta">{{ok}}<small>/{{total}}</small></span></header>
+  <ul class="tts-blancos">{{#each tiradas}}<li class="{{#if hecho}}{{#if hecho.exito}}hit{{else}}miss{{/if}}{{else}}espera{{/if}}"><b>{{l}}{{#if mod}} {{mod}}{{/if}}</b> <span>{{#if hecho}}{{hecho.nombre}}: {{hecho.n}} · {{#if hecho.exito}}{{localize "TTS.Success"}}{{else}}{{localize "TTS.Failure"}}{{/if}}{{else}}{{localize "TTS.Pending"}}{{/if}}</span></li>{{/each}}</ul>
+  {{#if fin}}<p class="tts-fin"><strong>{{res}}</strong> {{resTxt}}</p>{{/if}}
+  {{> "systems/thetroubleshooters/templates/p-botones.hbs"}}
+</div>

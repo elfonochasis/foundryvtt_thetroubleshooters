@@ -1,0 +1,45 @@
+<div class="tts-raiz tts-crea">
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>1 · {{localize "TTS.Create.Step1"}}</span> <small>{{localize "TTS.Create.Step1Hint"}}</small></h2>
+    <div class="tts-plantillas">{{#each plantillas}}<button type="button" class="tts-plantilla{{#if on}} on{{/if}}" data-action="plantilla" data-k="{{k}}" aria-pressed="{{on}}"><strong>{{name}}</strong><span>{{resumen}}</span></button>{{/each}}</div>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>2 · {{localize "TTS.Create.Step2"}}</span> <small>{{localize "TTS.Create.Step2Hint"}}</small></h2>
+    <p class="tts-cuenta-c {{#if cuadra}}bien{{else}}mal{{/if}}">{{#if cuadra}}{{localize "TTS.Create.SkillsOk"}}{{else}}{{localize "TTS.Create.SkillsOff" n=resto}}{{/if}}</p>
+    <div class="tts-tipos">{{#each tipos}}<div class="tts-vineta tts-tipo"><h3 class="tts-cartucho">{{l}}</h3><ul>{{#each skills}}<li class="{{#if alta}}alta{{else if media}}media{{else}}baja{{/if}}"><label for="sk-{{k}}">{{l}}</label><input id="sk-{{k}}" type="number" name="sk.{{k}}" value="{{v}}" min="15" max="85" step="5"></li>{{/each}}</ul></div>{{/each}}</div>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>3 · {{localize "TTS.Create.Step3"}}</span> <small>{{localize "TTS.Create.Step3Hint"}}</small></h2>
+    <div class="tts-elige">{{#each talentos}}<label class="tts-opcion"><input type="checkbox" name="tal" value="{{k}}" {{checked on}}><span><strong>{{name}}</strong> <em>{{localize "TTS.LevelN" n=nivel}}{{#if req}} · {{req}}{{/if}}</em><small>{{resumen}}</small></span></label>{{/each}}</div>
+    <div class="tts-dos"><label class="tts-campo"><span>{{localize "TTS.Create.OtherTalent"}}</span><select name="talOtro"><option value="">—</option>{{#each talOtros}}<option value="{{k}}" {{#if (eq k ../talOtro)}}selected{{/if}}>{{name}} ({{nivel}})</option>{{/each}}</select></label>
+    {{#if tercero}}<label class="tts-campo"><span>{{localize "TTS.Create.ThirdTalent"}}</span><select name="talOtro2"><option value="">—</option>{{#each talOtros}}<option value="{{k}}" {{#if (eq k ../talOtro2)}}selected{{/if}}>{{name}} ({{nivel}})</option>{{/each}}</select></label>{{/if}}</div>
+    <h3 class="tts-cartucho">{{localize "TTS.Create.Step3b"}}</h3>
+    <div class="tts-elige">{{#each complicaciones}}<label class="tts-opcion"><input type="checkbox" name="com" value="{{k}}" {{checked on}}><span><strong>{{name}}</strong><small>{{resumen}}</small></span></label>{{/each}}</div>
+    <label class="tts-campo"><span>{{localize "TTS.Create.OtherComplication"}}</span><select name="comOtra"><option value="">—</option>{{#each comOtras}}<option value="{{k}}" {{#if (eq k ../comOtra)}}selected{{/if}}>{{name}}</option>{{/each}}</select></label>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>4 · {{localize "TTS.Create.Step4"}}</span></h2>
+    <p><label class="tts-campo corto"><span>{{localize "TTS.Vitality"}}</span><input type="number" name="vit" value="{{vit}}" min="1" max="9"></label> <span class="tts-pista">{{localize "TTS.Create.VitalityHint" f=formula}}{{#if vitDistinta}} {{localize "TTS.Create.VitalityTemplate" n=vitTpl}}{{/if}}</span> <button type="button" class="tts-boton mini" data-action="recalcula">{{localize "TTS.Create.VitalityUse" n=formula}}</button></p>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>5 · {{localize "TTS.Create.Step5"}}</span> <small>{{localize "TTS.Create.Step5Hint"}}</small></h2>
+    <div class="tts-dos"><label class="tts-campo"><span>{{localize "TTS.Create.Native"}}</span><input type="text" name="materna" value="{{e.materna}}"></label>
+    {{#each lenguas}}<label class="tts-campo"><span>{{#if doble}}{{localize "TTS.Create.SecondNative"}}{{else}}{{localize "TTS.Create.ExtraLanguage"}}{{/if}}</span><input type="text" name="len{{i}}" value="{{v}}"></label>{{/each}}</div>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>6 · {{localize "TTS.Create.Step6"}}</span> <small>{{localize "TTS.Create.Step6Hint"}}</small></h2>
+    {{#each kits}}<div class="tts-fila"><label class="tts-check" data-tooltip="{{localize 'TTS.Signature'}}"><input type="radio" name="firma" value="{{i}}" {{checked firma}}><span><i class="fa-solid fa-star"></i></span></label><select name="kit{{i}}" aria-label="{{localize 'TTS.Kit'}} {{i}}"><option value="">—</option>{{#each opciones}}<option value="{{k}}" {{#if sel}}selected{{/if}}>{{name}}</option>{{/each}}</select>{{#if faltan}}<span class="tts-pista">{{localize "TTS.Create.KitMissing" n=faltan}}</span>{{/if}}</div>{{/each}}
+    <div class="tts-dos"><label class="tts-campo"><span>{{localize "TTS.SignatureNote"}}</span><input type="text" name="firmaNota" value="{{e.firmaNota}}" placeholder="{{localize 'TTS.SignatureNoteHint'}}"></label><label class="tts-check"><input type="checkbox" name="libre" {{checked e.libre}}><span>{{localize "TTS.Create.FreeKits"}}</span></label></div>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>7 · {{localize "TTS.Create.Step7"}}</span> <small>{{localize "TTS.Create.Step7Hint"}}</small></h2>
+    <div class="tts-elige ganchos">{{#each hooks}}<label class="tts-opcion{{#if sugerido}} sugerido{{/if}}"><input type="checkbox" name="hook" value="{{k}}" {{checked on}}><span><strong>{{l}}</strong>{{#if sugerido}} <em>{{localize "TTS.Create.Suggested"}}</em>{{/if}}{{#if de}} <em class="mal">{{localize "TTS.Create.TakenBy" n=de}}</em>{{/if}}<small>{{tip}}</small></span></label>{{/each}}</div>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>9 · {{localize "TTS.Create.Step9"}}</span></h2>
+    <div class="tts-dos"><label class="tts-campo"><span>{{localize "TTS.Name"}}</span><input type="text" name="name" value="{{e.name}}"></label><label class="tts-campo"><span>{{localize "TTS.Bio.occupation"}}</span><input type="text" name="bio.occupation" value="{{bio.occupation}}"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Bio.nationality"}}</span><input type="text" name="bio.nationality" value="{{bio.nationality}}"></label><label class="tts-campo"><span>{{localize "TTS.Bio.birthplace"}}</span><input type="text" name="bio.birthplace" value="{{bio.birthplace}}"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Bio.residence"}}</span><input type="text" name="bio.residence" value="{{bio.residence}}"></label><label class="tts-campo"><span>{{localize "TTS.Bio.birthdate"}}</span><input type="text" name="bio.birthdate" value="{{bio.birthdate}}"></label></div>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Bio.look"}} <button type="button" class="tts-boton mini" data-action="ideas"><i class="fa-solid fa-dice"></i> {{localize "TTS.Create.RollLook"}}</button></span><textarea name="look" rows="2">{{e.look}}</textarea></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Bio.personality"}} <button type="button" class="tts-boton mini" data-action="rasgo"><i class="fa-solid fa-dice"></i> {{localize "TTS.Create.RollTrait"}}</button></span><textarea name="personality" rows="2">{{e.personality}}</textarea></label>
+  </section>
+  <section class="tts-paso-c"><h2 class="tts-rotulo"><span>10 · {{localize "TTS.Create.Step10"}}</span></h2>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Bio.met"}} <button type="button" class="tts-boton mini" data-action="lugar"><i class="fa-solid fa-dice"></i> {{localize "TTS.Create.RollPlace"}}</button></span><textarea name="met" rows="2">{{e.met}}</textarea></label>
+  </section>
+  <footer class="tts-pie-c">
+    {{#if faltas.length}}<ul class="tts-faltas">{{#each faltas}}<li>{{this}}</li>{{/each}}</ul>{{#if gm}}<p class="tts-pista">{{localize "TTS.Create.GMCanSkip"}}</p>{{/if}}{{else}}<p class="tts-cuenta-c bien">{{localize "TTS.Create.AllGood"}}</p>{{/if}}
+    <button type="button" class="tts-boton rojo grande" data-action="terminar"><i class="fa-solid fa-stamp"></i> {{localize "TTS.Create.Finish"}}</button>
+  </footer>
+</div>

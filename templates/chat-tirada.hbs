@@ -1,0 +1,19 @@
+<div class="tts-tarjeta tts-tirada {{#if exito}}exito{{else}}fallo{{/if}}{{#if karma}} karma-{{karma}}{{/if}}">
+  <header>{{#if img}}<img src="{{img}}" alt="">{{/if}}<div><strong class="tts-quien">{{actor}}</strong><h3>{{titulo}} <small>{{valor}} %</small></h3></div></header>
+  <div class="tts-resultado">
+    <span class="tts-cifra" aria-label="{{localize 'TTS.RollResult'}}">{{n}}</span>
+    <div class="tts-veredicto">
+      <strong>{{#if exito}}{{localize "TTS.Success"}}{{else}}{{localize "TTS.Failure"}}{{/if}}</strong>
+      {{#if porMod}}<small>{{localize "TTS.ByUnits" m=modTxt}}</small>{{/if}}{{#if fallada}}<small>{{localize "TTS.OnPurpose"}}</small>{{/if}}
+      {{#if previa}}<small>{{localize "TTS.WasRoll" n=previa}}</small>{{/if}}
+    </div>
+    {{#if karma}}<em class="tts-onom">{{onom}}</em>{{/if}}
+  </div>
+  {{#if karma}}<p class="tts-karma">{{#if (eq karma "good")}}{{localize "TTS.GoodKarma"}}{{else}}{{localize "TTS.BadKarma"}}{{/if}}</p>{{/if}}
+  {{#if partes.length}}<p class="tts-mods"><b>{{localize "TTS.Modifier"}} {{modTxt}}{{#if porc}} ({{localize "TTS.PercentStyle"}}){{/if}}</b> {{#each partes}}<span>{{l}} {{v}}</span>{{/each}}</p>{{/if}}
+  {{#if volteo}}<p class="tts-nota">{{volteo}}</p>{{/if}}
+  {{#each notas}}<p class="tts-nota">{{this}}</p>{{/each}}
+  {{#if marca}}<p class="tts-nota"><i class="fa-solid fa-square-check"></i> {{localize "TTS.Marked"}}</p>{{/if}}
+  {{#if cuerpo}}<div class="tts-cuerpo">{{{cuerpo}}}</div>{{/if}}
+  {{> "systems/thetroubleshooters/templates/p-botones.hbs"}}
+</div>

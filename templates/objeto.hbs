@@ -1,0 +1,75 @@
+<div class="tts-raiz tts-obj tipo-{{tipo}}">
+  <header class="tts-obj-cab">
+    <img src="{{item.img}}" alt="" {{#if editable}}data-action="imagen"{{/if}}>
+    <div><p class="tts-serie">{{tipoTxt}}{{#if s.page}} · {{localize "TTS.PageN" n=s.page}}{{/if}}</p><textarea class="tts-nombre" name="name" rows="1" aria-label="{{localize 'TTS.Name'}}" {{#unless editable}}disabled{{/unless}}>{{item.name}}</textarea></div>
+  </header>
+
+  {{#if es.talent}}<fieldset class="tts-rejilla">
+    <label class="tts-campo"><span>{{localize "TTS.Level"}}</span><input type="number" name="system.level" value="{{fuente.level}}" min="0" max="5"></label>
+    <label class="tts-campo"><span>{{localize "TTS.TalentCost"}}</span><input type="number" name="system.cost" value="{{fuente.cost}}" min="0"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Requires"}}</span><input type="text" name="system.requires" value="{{s.requires}}"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.TalentNote"}}</span><input type="text" name="system.note" value="{{s.note}}" placeholder="{{localize 'TTS.TalentNoteHint'}}"></label>
+    {{#if deActor}}<label class="tts-check"><input type="checkbox" name="system.learned" {{checked s.learned}}><span>{{localize "TTS.Learned"}}</span></label>
+    <label class="tts-campo"><span>{{localize "TTS.LearningMarks"}}</span><input type="number" name="system.marks" value="{{fuente.marks}}" min="0"></label>{{/if}}
+  </fieldset>
+  <label class="tts-campo ancho"><span>{{localize "TTS.LearnWith"}}</span><multi-checkbox name="system.learn">{{selectOptions hab selected=s.learn}}</multi-checkbox></label>
+  <label class="tts-campo ancho"><span>{{localize "TTS.FlipsFor"}}</span><multi-checkbox name="system.flips">{{selectOptions habMas selected=s.flips}}</multi-checkbox></label>
+  <label class="tts-campo ancho"><span>{{localize "TTS.RerollsFor"}}</span><multi-checkbox name="system.rerolls">{{selectOptions habMas selected=s.rerolls}}</multi-checkbox></label>{{/if}}
+
+  {{#if es.complication}}<label class="tts-campo ancho"><span>{{localize "TTS.ComplicationNote"}}</span><input type="text" name="system.note" value="{{s.note}}" placeholder="{{localize 'TTS.ComplicationNoteHint'}}"></label>
+  <h3 class="tts-cartucho">{{localize "TTS.ComplicationOptions"}}</h3>
+  {{#each s.options}}<div class="tts-fila"><input type="number" name="system.options.{{@index}}.ph" value="{{ph}}" min="0" max="12" aria-label="{{localize 'TTS.PH'}}"><input type="text" name="system.options.{{@index}}.text" value="{{text}}" aria-label="{{localize 'TTS.Description'}}"><button type="button" class="tts-icono" data-action="lista" data-c="options" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></div>{{/each}}
+  <button type="button" class="tts-boton mini" data-action="lista" data-c="options" data-q="mas"><i class="fa-solid fa-plus"></i> {{localize "TTS.AddOption"}}</button>{{/if}}
+
+  {{#if es.kit}}<fieldset class="tts-rejilla">
+    <label class="tts-campo"><span>{{localize "TTS.KitCost"}}</span><input type="number" name="system.cost" value="{{fuente.cost}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.KitBonus"}}</span><input type="number" name="system.bonus" value="{{fuente.bonus}}" min="-9" max="9"></label>
+    <label class="tts-campo"><span>{{localize "TTS.Category"}}</span><select name="system.category">{{selectOptions cats selected=s.category}}</select></label>
+    <label class="tts-campo"><span>{{localize "TTS.ProtectionDice"}}</span><input type="number" name="system.protection" value="{{fuente.protection}}" min="0"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Tags"}}</span><input type="text" name="system.tags" value="{{s.tags}}"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Contents"}}</span><textarea name="system.contents" rows="3">{{s.contents}}</textarea></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Requires"}}</span><input type="text" name="system.requires" value="{{s.requires}}"></label>
+    <label class="tts-check"><input type="checkbox" name="system.active" {{checked s.active}}><span>{{localize "TTS.KitActive"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.weird" {{checked s.weird}}><span>{{localize "TTS.WeirdTech"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.signature" {{checked s.signature}}><span>{{localize "TTS.Signature"}}</span></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.SignatureNote"}}</span><input type="text" name="system.signatureNote" value="{{s.signatureNote}}" placeholder="{{localize 'TTS.SignatureNoteHint'}}"></label>
+  </fieldset>
+  <h3 class="tts-cartucho">{{localize "TTS.KitWeapons"}}</h3>
+  {{#each s.weapons}}<fieldset class="tts-rejilla tts-arma-kit">
+    <label class="tts-campo ancho"><span>{{localize "TTS.Name"}}</span><input type="text" name="system.weapons.{{@index}}.name" value="{{name}}"></label>
+    <label class="tts-campo"><span>{{localize "TTS.SkillLabel"}}</span><select name="system.weapons.{{@index}}.skill">{{selectOptions ../armasHab selected=skill}}</select></label>
+    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.weapons.{{@index}}.damage" value="{{damage}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ReloadRange"}}</span><input type="text" name="system.weapons.{{@index}}.reload" value="{{reload}}" placeholder="9-0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ShortRange"}}</span><input type="number" name="system.weapons.{{@index}}.short" value="{{short}}" min="0"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.Tags"}}</span><multi-checkbox name="system.weapons.{{@index}}.tags">{{selectOptions ../etiquetas selected=tags}}</multi-checkbox></label>
+    <label class="tts-check"><input type="checkbox" name="system.weapons.{{@index}}.empty" {{checked empty}}><span>{{localize "TTS.EmptyShort"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.weapons.{{@index}}.jammed" {{checked jammed}}><span>{{localize "TTS.JammedShort"}}</span></label>
+    <button type="button" class="tts-icono" data-action="lista" data-c="weapons" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button>
+  </fieldset>{{/each}}
+  <button type="button" class="tts-boton mini" data-action="lista" data-c="weapons" data-q="mas"><i class="fa-solid fa-plus"></i> {{localize "TTS.AddWeapon"}}</button>{{/if}}
+
+  {{#if es.weapon}}<fieldset class="tts-rejilla">
+    <label class="tts-campo"><span>{{localize "TTS.SkillLabel"}}</span><select name="system.skill">{{selectOptions armasHab selected=s.skill}}</select></label>
+    <label class="tts-campo"><span>{{localize "TTS.DamageDice"}}</span><input type="number" name="system.damage" value="{{fuente.damage}}" min="0"></label>
+    {{#if npc}}<label class="tts-campo"><span>{{localize "TTS.AttackValue"}}</span><input type="number" name="system.value" value="{{fuente.value}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.AttackUses"}}</span><input type="number" name="system.uses" value="{{fuente.uses}}" min="1"></label>{{/if}}
+    <label class="tts-campo"><span>{{localize "TTS.ReloadRange"}}</span><input type="text" name="system.reload" value="{{s.reload}}" placeholder="9-0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ShortRange"}}</span><input type="number" name="system.short" value="{{fuente.short}}" min="0"></label>
+    <label class="tts-campo"><span>{{localize "TTS.IncendiaryRange"}}</span><input type="text" name="system.incendiary" value="{{s.incendiary}}" placeholder="5-6"></label>
+    <label class="tts-campo"><span>{{localize "TTS.ChargeRange"}}</span><input type="text" name="system.charge" value="{{s.charge}}" placeholder="5-6"></label>
+    <label class="tts-campo ancho"><span>{{localize "TTS.WeaponNote"}}</span><input type="text" name="system.note" value="{{s.note}}"></label>
+    <label class="tts-check"><input type="checkbox" name="system.equipped" {{checked s.equipped}}><span>{{localize "TTS.Equipped"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.empty" {{checked s.empty}}><span>{{localize "TTS.EmptyShort"}}</span></label>
+    <label class="tts-check"><input type="checkbox" name="system.jammed" {{checked s.jammed}}><span>{{localize "TTS.JammedShort"}}</span></label>
+  </fieldset>
+  <label class="tts-campo ancho"><span>{{localize "TTS.Tags"}}</span><multi-checkbox name="system.tags">{{selectOptions etiquetas selected=s.tags}}</multi-checkbox></label>{{/if}}
+
+  {{#if es.template}}<dl class="tts-datos largos">
+    <div><dt>{{localize "TTS.Skills"}}</dt><dd>{{skillsTpl}}</dd></div>
+    <div><dt>{{localize "TTS.Vitality"}}</dt><dd>{{s.vitality}}</dd></div>
+    <div><dt>{{localize "TTS.ExtraLanguages"}}</dt><dd>{{s.languages}}</dd></div>
+  </dl><p class="tts-pista">{{localize "TTS.TemplateHint"}}</p>{{/if}}
+
+  <h3 class="tts-cartucho">{{localize "TTS.Description"}}</h3>
+  {{#if editable}}<prose-mirror name="system.description" value="{{fuente.description}}" toggled compact>{{{descripcion}}}</prose-mirror>{{else}}<div class="tts-texto">{{{descripcion}}}</div>{{/if}}
+</div>
