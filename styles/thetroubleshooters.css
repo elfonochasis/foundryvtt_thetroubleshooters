@@ -7,7 +7,7 @@
 @font-face{font-family:"TTS Maquina";src:url("../fonts/SpecialElite-Regular.woff2") format("woff2");font-display:swap}
 :root{--tts-papel:#fbf3dc;--tts-papel2:#f3e6c2;--tts-blanco:#fffdf6;--tts-tinta:#14110f;--tts-gris:#5a5046;--tts-cian:#19a9e3;--tts-cian2:#0a5f8c;--tts-marino:#0f3557;--tts-rojo:#d62b1e;--tts-rojo2:#b3201a;--tts-amarillo:#ffd23f;--tts-naranja:#f39c3d;--tts-burdeos:#7a1f2b;--tts-verde:#1f6b4c;
   --tts-r:"TTS Rotulo","Arial Black",sans-serif;--tts-t:"TTS Texto","Comic Sans MS",sans-serif;--tts-o:"TTS Onom","TTS Rotulo",sans-serif;--tts-m:"TTS Maquina","Courier New",monospace;
-  --tts-trama:radial-gradient(circle at 3px 3px,rgb(20 17 15/.11) 1.4px,transparent 1.6px) 0 0/7px 7px}
+  --tts-trama:radial-gradient(circle at 3px 3px,rgb(20 17 15/.055) 1.3px,transparent 1.5px) 0 0/8px 8px}
 
 /* ---------- Ventanas ---------- */
 .thetroubleshooters:is(.tts-hoja,.tts-dialogo,.tts-creacion,.tts-mesa){--color-text-primary:var(--tts-tinta);color-scheme:light;background:var(--tts-papel);color:var(--tts-tinta);border:3px solid var(--tts-tinta);font:16px/1.35 var(--tts-t)}

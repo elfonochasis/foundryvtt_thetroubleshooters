@@ -2,7 +2,7 @@
 
 **Escena.** El Pasaporte del personaje, abierto sobre una página de álbum de tebeo francobelga de los sesenta (línea clara). Cada ventana es otro papel de la misma mesa: la amenaza es un expediente con tampón, el chat son viñetas, el equipo son visados sellados.
 
-**Eje.** Viñetas de tinta negra ligeramente torcidas sobre papel crema con trama de puntos. El nombre del personaje es el rótulo del álbum y manda en la página.
+**Eje.** Viñetas de tinta negra ligeramente torcidas sobre papel crema con una trama de puntos muy tenue (5 % de tinta), para que no estorbe al texto que va directo sobre el fondo. El nombre del personaje es el rótulo del álbum y manda en la página.
 
 ## Datos que se ven
 | Dato | Cómo se ve |
