@@ -11,10 +11,9 @@ Cada personaje con su Vitalidad, Puntos de Historia (con − y +), estados, ganc
 La tabla de preparación de aventuras: para cada habilidad, quién la tiene mejor (se rellena sola) y un hueco para apuntar la pista. Se guarda en el mundo.
 
 ## Herramientas
-- Pedir una tirada a los jugadores.
-- Lanzar un desafío o un duelo.
-- Repartir Puntos de Historia y marcas gratuitas al acabar la sesión.
-- Escena nueva y fin de la pelea.
-- Otros peligros.
+- **Sesión:** sesión nueva, marcas de mejora gratuitas y escena nueva.
+- **Tiradas y peligros:** pedir una tirada, desafío, duelo, otros peligros y fin de la pelea.
+- **Improvisar un personaje:** crea un Esbirro, Subalterno, Teniente, Jefe o Especialista con los valores de su rango, y abre el compendio de amenazas.
+- **Tablas:** ideas de diseño, localizaciones de encuentros y rasgos de personalidad, además de la pantalla del Director.
 
 Lo que un jugador no puede cambiar por permisos (la Vitalidad de una amenaza, por ejemplo) se envía al Director conectado y se aplica solo. Si no hay Director conectado, el botón avisa.

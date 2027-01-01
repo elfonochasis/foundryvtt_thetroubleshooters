@@ -28,7 +28,7 @@ await hoja("expediente", B.HojaAmenaza, "expediente", zonda, "tts-expediente", 6
 await hoja("expediente-edicion", B.HojaAmenaza, "expediente", maton, "tts-expediente", 620, 760, 0, true);
 // Objetos
 const obj = async (n, i, h = 640) => { const x = new B.HojaObjeto(i); x.document = i; mas(n, ventana("tts-hoja tts-objeto", i.name, pintar("templates/objeto.hbs", await x._prepareContext({})), 540, h), 540, h, 0); };
-await obj("objeto-talento", ines.items.find(i => i.type === "talent")); await obj("objeto-kit", ines.items.find(i => i.system.key === "pistola-de-bolsillo"), 760);
+await obj("objeto-talento", ines.items.find(i => i.type === "talent")); await obj("objeto-complicacion", ines.items.find(i => i.type === "complication")); await obj("objeto-arma", Object.assign(new CONFIG.Item.documentClass(sim.packs.armas.find(x => /Subfusil|Metralleta/.test(x.name)) ?? sim.packs.armas[0]), {}), 760); await obj("objeto-plantilla", new CONFIG.Item.documentClass(sim.packs.plantillas[0]), 760); await obj("objeto-kit", ines.items.find(i => i.system.key === "pistola-de-bolsillo"), 760);
 // Creación y mesa
 { const a = new CONFIG.Actor.documentClass({ name: "Pasaporte en blanco", type: "character" }), c = new B.Creacion(a); await c._prepareContext(); c.ponPlantilla("ladron-de-guante-blanco"); c.e.tal = ["acrobata", "cerrajero"]; c.e.com = ["enamoradizo"]; c.e.hooks = ["protector"]; const ctx = await c._prepareContext(); const html = pintar("templates/creacion.hbs", ctx); mas("creacion", ventana("tts-creacion", "Crear personaje", html, 780, 860), 780, 860, 0); mas("creacion-2", ventana("tts-creacion", "Crear personaje", html, 780, 860), 780, 860, 900); mas("creacion-3", ventana("tts-creacion", "Crear personaje", html, 780, 860), 780, 860, 2200); mas("creacion-vacia", ventana("tts-hoja tts-pasaporte", a.name, pintar("templates/pasaporte.hbs", await Object.assign(new B.HojaPersonaje(a), {})._prepareContext({})), 880, 700), 880, 700, 0); }
 ines.dueno = jugador; largo.dueno = jugador;
@@ -41,6 +41,21 @@ sim.dados.push(14); await B.atacar(ines, B.armas(ines).find(w => w.name === "Pis
 await pulsar(B, atq, "sinDefensa"); guarda(); sim.dados.push(6, 4, 2, 5, 3); await pulsar(B, ultimo(), "dano"); guarda();
 sim.dados.push(81); await B.tirar(largo, "vehicles", { rapido: true }); guarda();
 mas("chat", `<ol class="chat" style="list-style:none;margin:0">${chat.slice(0, 2).join("")}</ol><ol class="chat" style="list-style:none;margin:0;position:absolute;left:330px;top:0">${chat.slice(2).join("")}</ol>`, 680, 560, 0);
+// Desafío y duelo, de principio a fin
+{ const c2 = []; const g2 = () => c2.push(`<li class="chat-message tts-chat">${ultimo()._source.content}</li>`);
+  sim.respuestas.push({ titulo: "Colarse en la embajada de Sitomeyang", k0: "sneak", k1: "security", k2: "charm", k3: "", k4: "" }); await B.desafio(); const d = ultimo();
+  game.user.character = ines; for (const n of [12, 40, 97]) { sim.respuestas.push({}); sim.dados.push(n); await pulsar(B, d, "tiraDesafio", 0); } game.user.character = null;
+  c2.push(`<li class="chat-message tts-chat">${d._source.content}</li>`);
+  sim.respuestas.push({ titulo: "Carrera por los tejados", a: ines.name, b: "Baronesa Katerina Zhurova Zonda", meta: 3 }); await B.duelo(); c2.push(`<li class="chat-message tts-chat">${ultimo()._source.content}</li>`);
+  await B.gana(ines, 3, "Capturada por Octopus"); g2(); await B.ponEstado(ines, "frightened", true); if (ultimo()._source.content !== c2.at(-1)) g2();
+  mas("chat-2", `<ol class="chat" style="list-style:none;margin:0">${c2.slice(0, 1).join("")}</ol><ol class="chat" style="list-style:none;margin:0;position:absolute;left:330px;top:0">${c2.slice(1).join("")}</ol>`, 680, 760, 0);
+  mas("chat-estrecho", `<ol class="chat" style="list-style:none;margin:0;width:270px">${chat.slice(0, 3).join("")}</ol>`, 290, 900, 0); }
+// Los demás diálogos
+{ const dlg = async (n, f, h = 640) => { sim.respuestas.push(null); await f(); const d = sim.dialogos.at(-1); mas(`dialogo-${n}`, `<div class="application thetroubleshooters tts-dialogo" style="width:${d.position?.width ?? 520}px"><header class="window-header">${d.window.title}</header><section class="window-content"><form>${d.content}<footer class="form-footer"><button type="button">${d.buttons[0].label ?? "OK"}</button></footer></form></section></div>`, 560, h, 0); };
+  game.user.targets = new Set([maton.ficha]);
+  await dlg("ataque", () => B.atacar(ines, B.armas(ines).find(w => w.name === "Pistola de bolsillo").ref), 760);
+  await dlg("historia", () => B.menuHistoria(ines), 900); await dlg("aventura", () => B.trasLaAventura(ines), 760); await dlg("inactividad", () => B.inactividad(ines), 760);
+  await dlg("peligro", () => B.peligro(), 700); await dlg("desafio", () => B.desafio()); await dlg("duelo", () => B.duelo()); await dlg("pedir", () => B.pedir()); game.user.targets = new Set(); }
 // Diálogo de tirada
 sim.respuestas.push(null); await B.tirar(ines, "contacts"); { const d = sim.dialogos.at(-1); mas("dialogo", `<div class="application thetroubleshooters tts-dialogo" style="width:520px"><header class="window-header">${d.window.title}</header><section class="window-content"><form>${d.content}<footer class="form-footer"><button type="button"><i class="fa-solid fa-dice"></i> Tirar</button></footer></form></section></div>`, 540, 620, 0); }
 fs.mkdirSync(new URL("../docs/", import.meta.url), { recursive: true }); fs.writeFileSync(new URL("../docs/_vistas.json", import.meta.url), JSON.stringify(vistas)); console.log(`${vistas.length} vistas`);

@@ -18,7 +18,7 @@
 
   {{#if es.complication}}<label class="tts-campo ancho"><span>{{localize "TTS.ComplicationNote"}}</span><input type="text" name="system.note" value="{{s.note}}" placeholder="{{localize 'TTS.ComplicationNoteHint'}}"></label>
   <h3 class="tts-cartucho">{{localize "TTS.ComplicationOptions"}}</h3>
-  {{#each s.options}}<div class="tts-fila"><input type="number" name="system.options.{{@index}}.ph" value="{{ph}}" min="0" max="12" aria-label="{{localize 'TTS.PH'}}"><input type="text" name="system.options.{{@index}}.text" value="{{text}}" aria-label="{{localize 'TTS.Description'}}"><button type="button" class="tts-icono" data-action="lista" data-c="options" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></div>{{/each}}
+  {{#each s.options}}<div class="tts-fila"><input type="number" name="system.options.{{@index}}.ph" value="{{ph}}" min="0" max="12" aria-label="{{localize 'TTS.PH'}}"><textarea name="system.options.{{@index}}.text" rows="2" aria-label="{{localize 'TTS.Description'}}">{{text}}</textarea><button type="button" class="tts-icono" data-action="lista" data-c="options" data-q="menos" data-i="{{@index}}" aria-label="{{localize 'TTS.Delete'}}"><i class="fa-solid fa-trash"></i></button></div>{{/each}}
   <button type="button" class="tts-boton mini" data-action="lista" data-c="options" data-q="mas"><i class="fa-solid fa-plus"></i> {{localize "TTS.AddOption"}}</button>{{/if}}
 
   {{#if es.kit}}<fieldset class="tts-rejilla">

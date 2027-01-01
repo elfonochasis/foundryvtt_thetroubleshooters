@@ -68,3 +68,22 @@ test("Puntos de Historia: tope de 12", async () => {
 test("todos los compendios tienen nombre, imagen y descripción con página", () => {
   for (const [p, docs] of Object.entries(sim.packs)) for (const d of docs) { assert.ok(d.name && d._id?.length === 16, `${p}: ${d.name}`); if (d.img) assert.ok(fs.existsSync(new URL(`../${d.img.replace("systems/thetroubleshooters/", "")}`, import.meta.url)), `${p}: ${d.name} → ${d.img}`); }
 });
+
+test("desafío: tres tiradas y resultado de la tabla", async () => {
+  const a = await crea("Desafiada", "ladron-de-guante-blanco"); game.user.character = a;
+  sim.respuestas.push({ titulo: "Prueba", k0: "sneak", k1: "security", k2: "agility", k3: "", k4: "" }); await B.desafio(); const d = ultimo();
+  for (const n of [13, 24, 35]) { sim.respuestas.push({}); sim.dados.push(n); await pulsar(B, d, "tiraDesafio", 0); }
+  const txt = ver(B, d).textContent; assert.match(txt, /3\s*\/\s*3/); assert.equal(botones(B, d).includes("tiraDesafio"), false); game.user.character = null;
+});
+
+test("duelo: una ronda suma una victoria a quien gana", async () => {
+  const a = await crea("Duelista", "piloto-de-carreras"); game.user.character = a;
+  sim.respuestas.push({ titulo: "Carrera", a: "Ella", b: "El otro", meta: 2 }); await B.duelo(); const d = ultimo();
+  assert.ok(botones(B, d).includes("pideDuelo")); assert.match(ver(B, d).textContent, /Ella/); game.user.character = null;
+});
+
+test("tras la aventura: una tirada de experiencia sube la habilidad y quita la marca", async () => {
+  const a = await crea("Veterana", "explorador-intrepido"); await a.update({ "system.skills.agility.mark": true }); const v = a.valor("agility"); sim.dados.length = 0; sim.respuestas.length = 0;
+  sim.respuestas.push({}); sim.dados.push(99, 4); await B.trasLaAventura(a);
+  assert.equal(a.system.skills.agility.mark, false); assert.ok(a.valor("agility") > v, `${v} → ${a.valor("agility")}`);
+});

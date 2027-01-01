@@ -79,7 +79,7 @@ export async function delegar(que, datos) {
 /** v14 dice quién pregunta. v13: no lo dice, y solo quedan los límites de cada operación. */
 export const alPreguntar = ({ que, datos }, { user } = {}) => {
   if (!game.user.isGM || !Object.hasOwn(GM, que)) return null;
-  const r = cola.then(() => GM[que](datos ?? {}, user ?? null)); cola = r.catch(() => {}); return r.then(x => (x === undefined ? true : JSON.parse(JSON.stringify(x ?? null))));
+  const r = cola.then(() => GM[que](datos ?? {}, user ?? null)); cola = r.catch(() => {}); return r.then(x => { const simple = x === null || typeof x !== "object" || Array.isArray(x) || Object.getPrototypeOf(x) === Object.prototype; if (x === undefined || !simple) return true; try { return JSON.parse(JSON.stringify(x)); } catch { return true; } });
 };
 /** ¿Puede este usuario actuar por este documento? */
 export const manda = (user, doc) => !user || user.isGM || !!doc?.testUserPermission?.(user, "OWNER");
